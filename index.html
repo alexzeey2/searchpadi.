@@ -56,6 +56,7 @@ body.r nav{display:flex}
 .go2{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--ac),#4338ca);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .25s}.go2:hover{transform:scale(1.1) rotate(-8deg)}.go2 svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4}
 .sg{position:absolute;left:0;right:0;top:64px;background:var(--card);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh);padding:6px;text-align:left;z-index:5;display:none}.sg.on{display:block}.sg div{padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600}.sg div.a,.sg div:hover{background:var(--bg)}
 .tn2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px;animation:pop .7s .75s both}
+.md2{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;z-index:1;animation:pop .7s .7s both}.mdp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.mdp button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:7px 14px 7px 9px;font-size:14px;font-weight:700;color:var(--mu);cursor:pointer;transition:.25s}.mdp button i{position:relative;width:30px;height:18px;border-radius:99px;background:var(--ln);transition:.25s;flex:none}.mdp button i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.25s}.mdp button.on{border-color:var(--ac);color:var(--ac);box-shadow:0 0 0 3px rgba(79,70,229,.14)}.mdp button.on i{background:var(--ac)}.mdp button.on i::after{transform:translateX(12px)}.mdt{margin:10px 0 0;font-size:15px;line-height:1.5;font-weight:600;color:var(--tx);text-align:center;max-width:350px}.mdn{margin:0;font-size:12.5px;color:var(--mu);text-align:center;max-width:340px;min-height:1.3em}@media(min-width:900px){.mdp button{font-size:16px;padding:9px 18px 9px 11px}.mdt{font-size:18px;max-width:600px}}
 .tn2 span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);align-self:center;margin-right:2px}
 .tn2 button{border:1px solid var(--ln);background:var(--card);border-radius:99px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;transition:.25s}.tn2 button:hover{border-color:var(--ac);color:var(--ac);transform:translateY(-2px)}
 .ft{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:center;padding:16px 20px;font-size:13px;font-weight:600;color:var(--mu);border-top:1px solid var(--ln);background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(10px)}
@@ -573,6 +574,31 @@ nav{padding-right:118px}
 #av.ib.av{border-radius:11px;overflow:visible}#av.ib.av svg{stroke:var(--tx);width:17px;height:17px}#av.ib.av:hover{transform:rotate(20deg)}
 @media(min-width:900px){#av.ib.av{border-radius:14px}#av.ib.av svg{width:22px;height:22px}}
 body:has(.cdr.on) .wa{z-index:80}
+.hero .mdt,p.mdt{position:relative;z-index:5;box-sizing:border-box;max-width:560px;margin:16px auto 0;padding:16px 18px;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 8px 28px rgba(30,27,75,.16),inset 0 1px 0 #fff;color:#0b1020;opacity:1;font-size:19px;font-weight:700;line-height:1.45;text-align:center}
+.hero .mdt,p.mdt{background:linear-gradient(135deg,rgba(79,70,229,.30),rgba(255,255,255,.18) 48%,rgba(14,165,198,.34));-webkit-backdrop-filter:blur(10px) saturate(2);backdrop-filter:blur(10px) saturate(2);border:1.5px solid rgba(255,255,255,.85);box-shadow:0 14px 36px rgba(79,70,229,.28),0 0 0 1px rgba(79,70,229,.22),inset 0 1.5px 0 #fff,inset 0 -10px 24px rgba(14,165,198,.18);color:#17134a;overflow:hidden}
+p.mdt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 32%,transparent 33%,transparent 68%,rgba(255,255,255,.28) 78%,transparent 88%)}
+p.mdt{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+:root[data-theme=dark] p.mdt{background:linear-gradient(135deg,rgba(99,102,241,.42),rgba(255,255,255,.06) 48%,rgba(14,165,198,.38));border-color:rgba(255,255,255,.22);color:#f6f7ff;text-shadow:none;box-shadow:0 14px 36px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+:root[data-theme=dark] p.mdt::before{opacity:.2}
+#md2 .mdp button[data-m="deep"]{border-color:#d4a017;color:#7a5600;background:linear-gradient(135deg,#fff6d1,#f5cf5b)}
+#md2 .mdp button[data-m="deep"] i{background:#b8942f}
+#md2 .mdp button[data-m="deep"].on{box-shadow:0 0 0 3px rgba(212,160,23,.35)}
+#md2 .mdp button[data-m="deep"].on i{background:#8a6100}
+.blr{filter:blur(6px);transition:filter .25s}
+.pk{display:none;font-size:16px;font-weight:800;color:var(--ac)}
+#md2.pick .pk{display:block}
+#hero{padding-bottom:270px}
+.hero p.mdt{position:absolute;left:20px;right:20px;bottom:116px;margin:0 auto;overflow:visible;isolation:isolate}
+p.mdt::before{border-radius:inherit}
+p.mdt::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:24px;margin-left:-1px;background:linear-gradient(var(--ac),transparent)}
+.cue{white-space:nowrap}
+@media(min-width:900px){.hero p.mdt{bottom:132px}}
+#hero:has(.sg.on) p.mdt,#hero:has(.sg.on) .cue{visibility:hidden}
+#hero #pfs,#hero .rad,#hero .dots{display:none}
+#hero p.mdt{max-width:420px;font-size:16px;font-weight:600;line-height:1.55;padding:14px 20px;text-wrap:balance}
+#hero{padding-top:72px}
+.us{display:flex;gap:10px;margin:0 0 12px}.us[hidden]{display:none}.us button{flex:1;padding:11px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font-weight:800;cursor:pointer}.us button.on{border-color:var(--ac);background:var(--ac);color:#fff}.us.need button{border-color:#e5484d}
+#gr.qk #kc em,#gr.qk #pc em{display:none}#gr.qk #kc .kw,#gr.qk #pc .kw{text-shadow:none}
 </style>
 </head>
 <body>
@@ -591,9 +617,10 @@ body:has(.cdr.on) .wa{z-index:80}
  <div class="hw">
   <div class="big"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 12.5v-2M10.5 12.5v-4.5M13 12.5v-3"/></svg></span><span id="bg"></span></div>
   <form id="fm"><div class="sbw"><div class="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" aria-label="Search a product" placeholder="" autocomplete="off"><button class="go2" type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div><div class="sg" id="sg"></div></form>
-  <div class="tn2" id="tn2"></div>
+  <div class="md2" id="md2"><span class="pk" role="alert">Choose one to search</span><div class="mdp" role="group" aria-label="Search type"><button type="button" data-m="quick" aria-pressed="false"><i></i>Quick search</button><button type="button" data-m="deep" aria-pressed="false"><i></i>Deep search</button></div></div>
  </div>
- <button class="cue" id="cue" type="button" aria-label="Scroll down"><i></i>Scroll</button>
+ <p class="mdt">Searchpadi helps you know where your product will sell, and find people who may want to buy it.</p>
+ <button class="cue" id="cue" type="button" aria-label="Scroll to read more"><i></i>Scroll to read more</button>
  </section>
 
  <div class="ph">
@@ -651,7 +678,7 @@ body:has(.cdr.on) .wa{z-index:80}
    <h2 class="h2 rv">It takes three taps.</h2>
    <div class="stk">
     <div class="sc" style="--i:0;--c:#4f46e5"><span class="n">01</span><h3>Type what you sell</h3><p>Wigs, sneakers, power bank, anything. Even something you’re only thinking about.</p><div class="vs"><div class="vp"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Wigs</span><span class="cr"></span></div></div></div>
-    <div class="sc" style="--i:1;--c:#0ea5c6"><span class="n">02</span><h3>Add your country and profit</h3><p>How much do you make on one item? We use it to work out your earnings.</p><div class="vs"><div class="vp">Nigeria</div><div class="vp">₦5,000 per item</div></div></div>
+    <div class="sc" style="--i:1;--c:#0ea5c6"><span class="n">02</span><h3>Add your country and profit</h3><p>How much do you make on each one you sell? We use it to work out your earnings.</p><div class="vs"><div class="vp">Nigeria</div><div class="vp">₦5,000 on each sale</div></div></div>
     <div class="sc" style="--i:2;--c:#0a9d6b"><span class="n">03</span><h3>See if it’s worth stocking</h3><p>A clear answer: low, average or high demand. Plus the states that want it, the words buyers use and what you could earn.</p><div class="vs"><div class="vb"><i style="--h:100%;--k:0"></i><i style="--h:58%;--k:1"></i><i style="--h:45%;--k:2"></i><i style="--h:34%;--k:3"></i><i style="--h:26%;--k:4"></i></div></div></div>
    </div>
   </section>
@@ -667,7 +694,7 @@ body:has(.cdr.on) .wa{z-index:80}
 
 <div class="md" id="md"><form class="mb" id="pform">
  <h3 id="mt"></h3>
- <label class="fl" for="pi">Profit per item</label><div class="pre"><span id="cs"></span><input class="in2" id="pi" inputmode="numeric" required></div>
+ <div class="us" id="us" role="group" aria-label="Sold by" hidden><button type="button" data-u="cup">Cup</button><button type="button" data-u="bag">Bag</button></div><label class="fl" for="pi" id="pil">How much do you make on each one you sell?</label><div class="pre"><span id="cs"></span><input class="in2" id="pi" inputmode="numeric" required></div>
  <button class="pb" type="submit">Continue</button>
 </form></div>
 
@@ -686,7 +713,7 @@ body:has(.cdr.on) .wa{z-index:80}
  <div class="cdh"><div><h3 id="cdh3">Potential customers</h3><p id="cds"></p></div><button class="cdx" id="cdx" type="button" aria-label="Close">&times;</button></div>
  <div class="cdp"><b>Early preview</b> · Buyer requests are launching soon. This is how they will look.</div>
  <div class="cdl" id="cdl"></div>
- <div class="cdf" id="cdf" hidden><input type="file" id="cdfi" accept="image/*" hidden><button class="pb" id="cdup" type="button" tabindex="-1" aria-disabled="true">Upload photo <span class="soon">Coming soon</span></button><button class="rtn" id="cdsk" type="button">Skip for now</button></div><div class="cdf" id="cdfok" hidden><button class="pb" id="cdok" type="button">Okay</button></div>
+ <div class="cdf" id="cdf" hidden><input type="file" id="cdfi" accept="image/*" hidden><button class="pb" id="cdup" type="button" tabindex="-1" aria-disabled="true">Upload photo <span class="soon">Coming soon</span></button></div><div class="cdf" id="cdfok" hidden><button class="pb" id="cdok" type="button">Okay</button></div>
  <div class="cdt" id="cdt" role="status" aria-live="polite"></div>
 </aside>
 <div class="md" id="rtm"><div class="mb rtb" role="dialog" aria-modal="true" aria-labelledby="rth">
@@ -703,7 +730,7 @@ body:has(.cdr.on) .wa{z-index:80}
 <script>
 const API='https://morovylojxgtxojqiwne.supabase.co/functions/v1/trends'; // your Trends backend link, see SETUP.txt
 const C={NG:{n:'Nigeria',cur:'₦',m:1,st:[['Lagos',.28],['Abuja (FCT)',.14],['Rivers',.11],['Kano',.1],['Oyo',.09],['Enugu',.07],['Kaduna',.06],['Delta',.05],['Abia',.03],['Adamawa',.03],['Akwa Ibom',.03],['Anambra',.03],['Bauchi',.03],['Bayelsa',.03],['Benue',.03],['Borno',.03],['Cross River',.03],['Ebonyi',.03],['Edo',.03],['Ekiti',.03],['Gombe',.03],['Imo',.03],['Jigawa',.03],['Katsina',.03],['Kebbi',.03],['Kogi',.03],['Kwara',.03],['Nasarawa',.03],['Niger',.03],['Ogun',.03],['Ondo',.03],['Osun',.03],['Plateau',.03],['Sokoto',.03],['Taraba',.03],['Yobe',.03],['Zamfara',.03]]}};
-const SUG=['Phone case','Power bank','Ankara fabric','Sneakers','Solar lamp','Wigs','Bluetooth speaker','Ring light','School bags','Hair dryer','Smart watch'];
+const SUG=['Garri','Phone case','Palm oil','Wigs','Frozen chicken','Sneakers','Rice','Ankara fabric','Zobo drink','Power bank','Chin chin','Generator','Crayfish','Solar lamp','Perfume oil','School bags','Beans','Hair dryer','Plantain chips','Smart watch'];
 const S={c:'NG',q:'',pf:0,r:0},$=s=>document.querySelector(s),fmt=n=>Math.round(n).toLocaleString('en-US'),cl=(a,b,c)=>Math.min(c,Math.max(b,a));
 const mon=n=>C[S.c].cur+fmt(n);
 function hash(q){let h=0;for(const ch of q.toLowerCase())h=(h*31+ch.charCodeAt(0))>>>0;return h}
@@ -723,8 +750,6 @@ $('#pfs').innerHTML=SV.map((v,i)=>`<div class="pf" style="--x:${POS[i][0]};--y:$
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const FT=`<footer class="ft"><a>${ic('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}12 Admiralty Way, Lekki Phase 1, Lagos</a><a href="tel:+2348000000000">${ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}+234 800 000 0000</a><div class="so"><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.67 15.47 17.2 12h-3.33V9.75c0-.95.46-1.87 1.96-1.87h1.5V4.93s-1.37-.23-2.68-.23c-2.74 0-4.53 1.66-4.53 4.67V12H7.07v3.47h3.05V24h3.75v-8.53z" transform="translate(0 -2) scale(1 .92)"/></svg></a><a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2h3.4l-7.4 8.5L23.6 22h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.8 2h7l4.8 6.4L18.9 2zm-1.2 18h1.9L7.7 3.9H5.7L17.7 20z" transform="translate(1 1) scale(.9)"/></svg></a><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">${ic('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/>')}</a></div></footer>`;
 $('#hf').innerHTML=FT;$('#rf').innerHTML=FT;
-$('#tn2').innerHTML='<span>Trending</span>'+['Phone case','Power bank','Wigs','Sneakers'].map(x=>`<button type="button">${x}</button>`).join('');
-document.querySelectorAll('#tn2 button').forEach(b=>b.onclick=()=>ask(b.textContent));
 $('#av').onclick=e=>{e.stopPropagation();$('#am').classList.toggle('on')};document.addEventListener('click',()=>$('#am').classList.remove('on'));
 const cs=()=>{$('#cs').textContent='₦';$('.pre').style.setProperty('--pl','36px')};cs();
 $('#th').onclick=()=>{const d=document.documentElement,x=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=x;$('#thl').textContent=x==='dark'?'Light mode':'Dark mode'};
@@ -732,19 +757,23 @@ $('#th').onclick=()=>{const d=document.documentElement,x=d.dataset.theme==='dark
 /* search + suggestions */
 const mag='';let ai=-1;
 
-function sugg(){const v=$('#q').value.trim(),l=SUG.filter(x=>x.toLowerCase().includes(v.toLowerCase())&&x.toLowerCase()!==v.toLowerCase()).slice(0,5),rows=(v?[v]:[]).concat(l),sg=$('#sg');ai=-1;
+function fillQ(v){const q=$('#q');q.value=v;$('#sg').classList.remove('on');q.blur()}
+function sugg(){const v=$('#q').value.trim(),l=SUG.filter(x=>x.toLowerCase().includes(v.toLowerCase())&&x.toLowerCase()!==v.toLowerCase()).slice(0,6),rows=(v?[v]:[]).concat(l),sg=$('#sg');ai=-1;
  sg.innerHTML=rows.map(x=>`<div data-v="${x}">${x}</div>`).join('');sg.classList.toggle('on',rows.length>0);
- sg.querySelectorAll('div').forEach(d=>d.onmousedown=e=>{e.preventDefault();ask(d.dataset.v)})}
+ sg.querySelectorAll('div').forEach(d=>{d.onmousedown=e=>e.preventDefault();d.onclick=e=>{e.preventDefault();e.stopPropagation();fillQ(d.dataset.v)}})}
 $('#q').oninput=sugg;$('#q').onfocus=()=>{$('#q').placeholder='What do you sell?';sugg()};$('#q').onblur=()=>$('#sg').classList.remove('on');
-$('#q').onkeydown=e=>{const d=[...document.querySelectorAll('#sg div')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ai=(ai+(e.key==='ArrowDown'?1:-1)+d.length)%d.length;d.forEach((x,i)=>x.classList.toggle('a',i===ai))}if(e.key==='Enter'&&ai>=0){e.preventDefault();ask(d[ai].dataset.v)}};
+$('#q').onkeydown=e=>{const d=[...document.querySelectorAll('#sg div')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ai=(ai+(e.key==='ArrowDown'?1:-1)+d.length)%d.length;d.forEach((x,i)=>x.classList.toggle('a',i===ai))}if(e.key==='Enter'&&ai>=0){e.preventDefault();fillQ(d[ai].dataset.v);ai=-1}};
 $('#fm').onsubmit=e=>{e.preventDefault();ask($('#q').value)};
 $('#fm2').onsubmit=e=>{e.preventDefault();ask($('#q2').value)};
 
 /* popup */
-let pend='',T=[],AID=0,TID=0;
-function ask(q){q=q.trim();if(!q)return;pend=q;$('#q').blur();$('#mt').textContent=q;$('#pi').value=S.pf||'';$('#md').classList.add('on');setTimeout(()=>$('#pi').focus(),60)}
+let pend='',T=[],AID=0,TID=0,PU='';
+const byCup=q=>/\b(rice|beans|garri|gari|crayfish)\b(?!\s+(cooker|bag|sack|dispenser|machine|grinder))/i.test(q);
+function setU(u){PU=u;document.querySelectorAll('#us button').forEach(b=>{const on=b.dataset.u===u;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#pil').textContent=u?'How much do you make on one '+u+'?':byCup(pend)?'Do you sell by cup or bag? Tap one.':'How much do you make on each one you sell?'}
+document.querySelectorAll('#us button').forEach(b=>b.onclick=()=>{setU(b.dataset.u);$('#pi').focus()});
+function ask(q){q=q.trim();if(!q)return;if(!MODE){if($('#home').style.display!=='none'&&!$('#home').classList.contains('out')){startPick(q);return}setMode('quick')}pend=q;if(MODE==='quick'){$('#q').blur();$('#md').classList.remove('on');S.q=q;S.pf=0;S.u='';const t={id:++TID,q,pf:0,u:'',m:'quick'};T.push(t);AID=t.id;show();return}$('#q').blur();$('#mt').textContent=q;$('#pi').value=byCup(q)||S.u?'':S.pf||'';$('#us').hidden=!byCup(q);setU('');$('#md').classList.add('on');setTimeout(()=>$('#pi').focus(),60)}
 $('#md').onmousedown=e=>{if(e.target===$('#md'))$('#md').classList.remove('on')};
-$('#pform').onsubmit=e=>{e.preventDefault();const v=parseFloat($('#pi').value.replace(/[^\d.]/g,''));if(!(v>0))return;S.pf=v;S.q=pend;const t={id:++TID,q:pend,pf:v};T.push(t);AID=t.id;$('#md').classList.remove('on');show()};
+$('#pform').onsubmit=e=>{e.preventDefault();const v=parseFloat($('#pi').value.replace(/[^\d.]/g,''));if(!(v>0))return;if(byCup(pend)&&!PU){$('#us').classList.add('need');return}$('#us').classList.remove('need');S.u=PU;S.pf=v;S.q=pend;const t={id:++TID,q:pend,pf:v,u:PU,m:'deep'};T.push(t);AID=t.id;$('#md').classList.remove('on');show()};
 function show(){S.r=1;document.body.classList.add('r');$('#home').classList.add('out');setTimeout(()=>{if(S.r)$('#home').style.display='none'},600);$('#q2').value=S.q;$('#res').classList.add('on');scrollTo(0,0);tabUI();build()}
 $('#lg').onclick=()=>{S.r=0;document.body.classList.remove('r');$('#res').classList.remove('on');const h=$('#home');h.style.display='';h.scrollTop=0;window.phUpd&&phUpd();requestAnimationFrame(()=>h.classList.remove('out'));$('#q').value='';scrollTo(0,0);tabUI()};
 
@@ -884,7 +913,7 @@ $('#cdt').onclick=e=>{if(e.target.id==='cdu'&&CDU){const f=CDU;CDU=null;f();$('#
 $('#arl').onclick=()=>cdOpen('arc');
 $('#cdup').onclick=()=>$('#cdfi').click();
 $('#cdfi').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f&&/^image\//.test(f.type))cdPhoto(f)};
-$('#cdsk').onclick=()=>{trk('photo_skip');cdChatEnd()};
+
 cdCounts();
 function rtSeen(){try{return sessionStorage.getItem('sp_rt')==='1'}catch(_){return RTS}}
 function rtMark(){RTS=1;try{sessionStorage.setItem('sp_rt','1')}catch(_){}}
@@ -900,6 +929,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){cdClose();rtClose()}});
 const APIOK=typeof API==='string'&&/^https?:\/\//.test(API),TRC={};
 function getTrends(q){const k=q.toLowerCase();if(TRC[k])return TRC[k];
  const p=Promise.race([fetch(API+(API.includes('?')?'&':'?')+'q='+encodeURIComponent(q)).then(r=>r.ok?r.json():null),new Promise(r=>setTimeout(()=>r(null),20000))]).then(d=>d&&(d.states||d.months)?d:null).catch(()=>null).then(d=>{if(!d)delete TRC[k];return d});return TRC[k]=p}
+let MODE=null,PICKQ='';
+function setMode(m){MODE=m;document.querySelectorAll('#md2 .mdp button').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+document.querySelectorAll('#md2 .mdp button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);if(document.getElementById('md2').classList.contains('pick')){const q=PICKQ;endPick();ask(q)}});
+function startPick(q){PICKQ=q;$('#q').blur();$('#sg').classList.remove('on');scrollTo(0,0);const m=$('#md2');m.classList.add('pick');for(let n=m;n&&n!==document.body;n=n.parentElement)[...n.parentElement.children].forEach(c=>{if(c!==n&&!/^(SCRIPT|STYLE)$/.test(c.tagName))c.classList.add('blr')});document.body.style.overflow='hidden'}
+function endPick(){$('#md2').classList.remove('pick');document.querySelectorAll('.blr').forEach(c=>c.classList.remove('blr'));document.body.style.overflow=''}
+document.addEventListener('click',e=>{if($('#md2').classList.contains('pick')&&!e.target.closest('.mdp,#fm'))endPick()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#md2').classList.contains('pick'))endPick()});
 /* real state demand: Google autocomplete for "product + state", counted per state */
 const SDC={};
 function loadStates(q){const k=q.toLowerCase();if(SDC[k])return SDC[k];
@@ -911,8 +947,8 @@ function loadStates(q){const k=q.toLowerCase();if(SDC[k])return SDC[k];
   return{src:'g',states:Object.fromEntries(sts.map(([n])=>[n,out[n]==null?null:cl(out[n]/8,0,1)])),w:Object.fromEntries(sts)}})().then(d=>{if(!d)delete SDC[k];return d});
  return SDC[k]=p}
 function netErr(){$('#gr').innerHTML=`<div class="card neterr"><b>Can’t load results</b><p>Check your internet connection and try again.</p><button class="pb" id="rtry" type="button">Try again</button></div>`;$('#rtry').onclick=build}
-function build(){const tok=++BT;clearTimeout(KT);cdClose();$('#gr').innerHTML=SKEL();const tb=T.find(t=>t.id===AID),q=S.q,t0=Date.now();
- (APIOK?getTrends(q).then(d=>d||loadStates(q)):loadStates(q)).catch(()=>null).then(d=>{
+function build(){const tok=++BT,QK=(T.find(t=>t.id===AID)||{}).m==='quick';clearTimeout(KT);cdClose();$('#gr').innerHTML=SKEL();const tb=T.find(t=>t.id===AID),q=S.q,t0=Date.now();
+ (APIOK&&!QK?getTrends(q).then(d=>d||loadStates(q).then(x=>x?Object.assign({},x,{fb:1}):x)):loadStates(q)).catch(()=>null).then(d=>{
   const wait=Math.max(0,(d?3000:7000)-(Date.now()-t0));
   setTimeout(()=>{if(tok!==BT||!S.r)return;if(!d){netErr();return}if(tb)tb.rd=d;render()},wait)})}
 addEventListener('online',()=>{if(S.r&&$('#rtry'))build()});
@@ -925,17 +961,17 @@ function render(){
  const BL=real&&RD.src==='trends',WM=Object.fromEntries(st.map(([n,w])=>[n.replace(' (FCT)',''),w])),WX=Math.max(...st.map(x=>x[1]));
  const RV=n=>{const v=RD.states[n]==null?.03:RD.states[n];return BL?v*(.3+.7*Math.sqrt((WM[n]||0)/WX)):v},RX=real?Math.max(...names.map(RV),.001):1;
  const sl=real?names.map(n=>({n,s:cl(BL?RV(n)/RX*.97:RV(n),.03,.97)})).sort((x,y)=>y.s-x.s||(RD.w?(RD.w[y.n]||0)-(RD.w[x.n]||0):0)):rk(names,(b+.5)/3,[.18,.08]);
- const top5=sl.slice(0,5),tl=lv(top5.reduce((a,r)=>a+r.s,0)/top5.length),typ=Math.max(3,Math.round([8,20,45,90,180][tl]*(.85+(hash(q)%30)/100))),max=typ*3;
- $('#gr').innerHTML=`<div class="phd rv"><h2>${S.q}</h2><button class="cbt" id="cbt" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.8.7 2.7 2.3 3 4.2"/></svg>Customers<b id="cbn"></b></button></div><div class="row3"><div class="card rv"><div class="nt"><span>Profit per one</span></div><div class="un">${CUR}${Number(S.pf).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="wk">For each item you sell</div></div><div class="card rv" style="transition-delay:.08s"><div class="nt"><span>Estimated sales per month</span></div><div class="un" id="un"></div><div class="tr" id="tr" role="slider" tabindex="0" aria-label="Estimated sales per month" aria-valuemin="0" aria-valuemax="${max}"><div class="fb" id="fb"></div><div class="hd" id="hd"></div></div><div class="wk">Based on ${DL(top5[0].s).toLowerCase()} for this product · drag to try other numbers</div></div><div class="card rv" style="transition-delay:.16s"><div class="nt"><span>Estimated profit per month</span></div><div class="profit" id="pf"></div><div class="wk" id="wk"></div></div></div>
+ const top5=sl.slice(0,5),tl=lv(top5.reduce((a,r)=>a+r.s,0)/top5.length),typ=Math.max(3,Math.round([8,20,45,90,180][tl]*(.85+(hash(q)%30)/100)*(S.u==='bag'?.1:1))),max=typ*3;
+ $('#gr').innerHTML=`<div class="phd rv"><h2>${S.q}</h2><button class="cbt" id="cbt" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.8.7 2.7 2.3 3 4.2"/></svg>Customers<b id="cbn"></b></button></div><div class="row3"><div class="card rv"><div class="nt"><span>Profit per ${S.u||'one'}</span></div><div class="un">${CUR}${Number(S.pf).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="wk">For each item you sell</div></div><div class="card rv" style="transition-delay:.08s"><div class="nt"><span>Estimated sales per month</span></div><div class="un" id="un"></div><div class="tr" id="tr" role="slider" tabindex="0" aria-label="Estimated sales per month" aria-valuemin="0" aria-valuemax="${max}"><div class="fb" id="fb"></div><div class="hd" id="hd"></div></div><div class="wk">Based on ${DL(top5[0].s).toLowerCase()} for this product · drag to try other numbers</div></div><div class="card rv" style="transition-delay:.16s"><div class="nt"><span>Estimated profit per month</span></div><div class="profit" id="pf"></div><div class="wk" id="wk"></div></div></div>
  ${CHT(sl,q)}
- <div class="card rv"><div class="nt"><span>Where buyers are</span></div><p class="hint">${real?(RD.src==='g'?'Based on Google searches':'From Google Trends'):'Estimated demand'} · Tap a state to see its keywords.</p><div class="stl">${sl.map((r,i)=>`<div class="kw st ${i?'':'f'}${i===k0?' on':''}${vh(r.s)}" data-i="${i}" style="--c:${colr(r.s)}"><div><s>${r.n}</s>${CPH(r.n,r.s,q)}</div><em class="dm">${DL(r.s)}</em></div>`).join('')}</div></div>
+ <div class="card rv"><div class="nt"><span>Where buyers are</span></div><p class="hint">${real?(RD.src==='g'?(RD.fb?'Deep search unavailable, showing a quick estimate from Google searches':'Based on Google searches'):'From Google Trends'):'Estimated demand'} · Tap a state to see its keywords.</p><div class="stl">${sl.map((r,i)=>`<div class="kw st ${i?'':'f'}${i===k0?' on':''}${vh(r.s)}" data-i="${i}" style="--c:${colr(r.s)}"><div><s>${r.n}</s>${CPH(r.n,r.s,q)}</div><em class="dm">${DL(r.s)}</em></div>`).join('')}</div></div>
  <div id="kwr"><div class="spw" id="spw" hidden><i class="cdsp"></i><span>Fetching keywords…</span></div><div class="card rv" id="kc"></div><div class="card rv" id="pc"></div></div>`;
  let KWR=[],pcT=0;
  const pcShow=j=>{const kw=KWR[j];if(!kw)return;const t=++pcT;
   $('#pc').innerHTML=`<div class="nt"><span>Sell it on</span></div><p class="hint">For “${ex(kw)}”</p><div id="pcl">${rowsK(7)}</div>`;
-  loadPlat(kw).then(res=>{if(t!==pcT||!$('#pcl'))return;$('#pcl').innerHTML=rowsH(platRows(res,kw));$('#pc .hint').innerHTML=`For “${ex(kw)}” · ${res?'Based on Google searches · estimated demand':'Estimated demand · couldn’t reach Google'}`})};
+  loadPlat(kw).then(res=>{if(t!==pcT||!$('#pcl'))return;$('#pcl').innerHTML=rowsH(platRows(res,kw));$('#pc .hint').innerHTML=`For “${ex(kw)}” · ${TB.m==='quick'?(res?'Based on Google searches':'Estimated · couldn’t reach Google'):res?'Based on Google searches · estimated demand':'Estimated demand · couldn’t reach Google'}`})};
  const kc=(i,R)=>{const r=sl[i];let rows,sc=r.n,note;
-  if(R&&R.l.length>=3){const n=R.l.length;sc=R.sc;rows=R.l.map((t,j)=>({n:t,s:cl(r.s+(.5-(n>1?j/(n-1):.5))*.62,.03,.97)}));note='Real searches from Google · demand level is estimated'}
+  if(R&&R.l.length>=3){const n=R.l.length;sc=R.sc;rows=R.l.map((t,j)=>({n:t,s:cl(r.s+(.5-(n>1?j/(n-1):.5))*.62,.03,.97)}));note=TB.m==='quick'?'Real searches from Google':'Real searches from Google · demand level is estimated'}
   else{rows=rk(KW(r.n),r.s,[.1,.06]);note='Estimated keywords · couldn’t reach Google'}
   $('#kc').innerHTML=`<div class="nt"><span>Words buyers type in ${sc}</span></div><p class="hint">${note}</p>${rowsH(rows)}`;
   KWR=R&&R.l.length>=3?R.raw:rows.map(x=>x.n);
@@ -968,7 +1004,11 @@ function render(){
  {const bs=$('#bsx');if(bs)bs.onclick=()=>{const row=document.querySelector('#gr .st[data-i="'+bs.dataset.i+'"]');if(!row)return;row.click();
   const L2=document.querySelector('#gr .stl');if(L2)L2.scrollTo({top:L2.scrollTop+row.getBoundingClientRect().top-L2.getBoundingClientRect().top-8,behavior:'smooth'});
   const kc=$('#kwr');if(kc&&innerWidth<900)kc.scrollIntoView({behavior:'smooth',block:'start'})}}
- cdSetup(sl);chDraw(1);if(window.ResizeObserver)new ResizeObserver(()=>chDraw()).observe($('#chp'));
+ const QK=TB.m==='quick';$('#gr').classList.toggle('qk',QK);
+ if(QK){$('#gr').querySelectorAll('.row3').forEach(e=>e.remove());const keep=$('#gr .stl').closest('.card');[...$('#gr').children].forEach(c=>{if(c!==keep&&c.id!=='kwr'&&!c.classList.contains('phd'))c.remove()});
+  $('#gr').querySelectorAll('.stl .kw').forEach((e,j)=>{const d=e.firstElementChild,n=d.querySelector('s');d.replaceChildren(n);e.classList.remove('vh','tp')})}
+ cdSetup(sl);
+ if(!QK){chDraw(1);if(window.ResizeObserver)new ResizeObserver(()=>chDraw()).observe($('#chp'))}
  kcLoad(k0,0);
  $('#kc').onclick=e=>{const r=e.target.closest('.ks');if(!r)return;$('#kc').querySelectorAll('.ks').forEach(x=>x.classList.toggle('on',x===r));pcShow(+r.dataset.k)};
  document.querySelectorAll('#gr .st').forEach(r=>r.onclick=()=>{const i=+r.dataset.i;if(i===cur)return;
@@ -976,8 +1016,9 @@ function render(){
   cur=i;TB.k=i;clearTimeout(KT);$('#kc').style.display='none';$('#spw').hidden=false;
   kcLoad(i,3000);chDraw(1)});
  document.querySelectorAll('#gr .rv').forEach(x=>io.observe(x));
+ if(QK)return;
  const tr=$('#tr'),pf=$('#pf');let v=TB.v!=null?cl(TB.v,0,max):typ,shown=0,raf;
- const draw=()=>{TB.v=v;const k=v/max;$('#fb').style.width=k*100+'%';$('#hd').style.left=k*100+'%';$('#un').textContent=fmt(v);$('#wk').textContent=mon(S.pf)+' × '+fmt(v)+' sold';tr.setAttribute('aria-valuenow',v);const to=v*S.pf,from=shown,t0=performance.now();cancelAnimationFrame(raf);(function f(n){const k2=cl((n-t0)/300,0,1);shown=from+(to-from)*k2;pf.textContent=mon(shown);if(k2<1)raf=requestAnimationFrame(f)})(t0)};
+ const draw=()=>{TB.v=v;const k=v/max;$('#fb').style.width=k*100+'%';$('#hd').style.left=k*100+'%';$('#un').textContent=fmt(v);$('#wk').textContent=mon(S.pf)+' × '+fmt(v)+(S.u?' '+S.u+(v===1?'':'s'):'')+' sold';tr.setAttribute('aria-valuenow',v);const to=v*S.pf,from=shown,t0=performance.now();cancelAnimationFrame(raf);(function f(n){const k2=cl((n-t0)/300,0,1);shown=from+(to-from)*k2;pf.textContent=mon(shown);if(k2<1)raf=requestAnimationFrame(f)})(t0)};
  const set=x=>{const r=tr.getBoundingClientRect();v=Math.round(cl((x-r.left)/r.width,0,1)*max);draw()};
  tr.onpointerdown=e=>{tr.setPointerCapture(e.pointerId);set(e.clientX)};tr.onpointermove=e=>{if(tr.hasPointerCapture(e.pointerId))set(e.clientX)};
  tr.onkeydown=e=>{if(e.key==='ArrowRight')v=Math.min(max,v+Math.ceil(max/50));if(e.key==='ArrowLeft')v=Math.max(0,v-Math.ceil(max/50));draw()};draw();
@@ -986,11 +1027,11 @@ function render(){
 /* searches as tabs */
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function tabUI(){const n=T.length;$('#tc').textContent=n;$('#tc2').textContent=n;$('#tb2').hidden=!(n&&!S.r)}
-function openTab(id,fresh){const t=T.find(x=>x.id===id);if(!t)return;AID=id;S.q=t.q;S.pf=t.pf;$('#q2').value=t.q;
+function openTab(id,fresh){const t=T.find(x=>x.id===id);if(!t)return;AID=id;S.q=t.q;S.pf=t.pf;S.u=t.u||'';$('#q2').value=t.q;
  if(!S.r){S.r=1;document.body.classList.add('r');$('#home').classList.add('out');setTimeout(()=>{if(S.r)$('#home').style.display='none'},600);$('#res').classList.add('on')}
  scrollTo(0,0);tabUI();if(fresh||!t.rd)build();else{++BT;clearTimeout(KT);render()}}
 function panel(){const n=T.length;$('#tpt').textContent=n?'Your searches ('+n+')':'No searches yet';
- $('#tpl').innerHTML=T.map(t=>`<div class="ti${t.id===AID&&S.r?' on':''}" data-id="${t.id}"><div><s>${esc(t.q)}</s><small>${mon(t.pf)} per item</small></div><button class="x" type="button" data-x="${t.id}" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}
+ $('#tpl').innerHTML=T.map(t=>`<div class="ti${t.id===AID&&S.r?' on':''}" data-id="${t.id}"><div><s>${esc(t.q)}</s><small>${t.m==='quick'?'Quick search':mon(t.pf)+' on each sale'}</small></div><button class="x" type="button" data-x="${t.id}" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('')}
 function openP(){panel();$('#tp').classList.add('on')}
 function closeP(){$('#tp').classList.remove('on')}
 function closeTab(id){const i=T.findIndex(t=>t.id===id);if(i<0)return;T.splice(i,1);
