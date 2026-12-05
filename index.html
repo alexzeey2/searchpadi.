@@ -599,6 +599,25 @@ p.mdt::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:24p
 #hero{padding-top:72px}
 .us{display:flex;gap:10px;margin:0 0 12px}.us[hidden]{display:none}.us button{flex:1;padding:11px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font-weight:800;cursor:pointer}.us button.on{border-color:var(--ac);background:var(--ac);color:#fff}.us.need button{border-color:#e5484d}
 #gr.qk #kc em,#gr.qk #pc em{display:none}#gr.qk #kc .kw,#gr.qk #pc .kw{text-shadow:none}
+#gr .stl{max-height:none!important;height:auto!important;overflow:visible!important}#gr .stl .kw[hidden]{display:none}.stm{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1.5px solid var(--ln);background:transparent;color:var(--ac);font:inherit;font-weight:800;cursor:pointer}#kc .kth{margin-top:10px}
+.bw{display:inline-flex;flex-direction:column;align-items:flex-start}.big .fs{white-space:nowrap;align-self:flex-start;font-size:19px;line-height:1.2;font-weight:700;letter-spacing:.02em;margin-top:0;color:var(--tx);-webkit-text-fill-color:var(--tx)}
+#bg span:nth-child(7){position:relative}#bg span:nth-child(7)::after{content:"";position:absolute;left:var(--sl,.064em);width:var(--sw,.174em);top:calc(100% - .12em);height:.42em;background:var(--ac);border-radius:0 0 .04em .04em}
+@media(max-width:600px){#hero{grid-template-columns:minmax(0,1fr)}}#hero .hw{min-width:0;margin-left:auto;margin-right:auto}
+@media(max-width:600px){#hero .hw{width:100%}}
+#hero .big{margin-left:0;margin-right:0;justify-content:center}
+#hero .bw{position:relative;padding-bottom:23px}#hero .big .fs{position:absolute;bottom:0;left:0}
+@media(min-width:601px){#hero .big .fs{font-size:30px}#hero .bw{padding-bottom:36px}}
+@media(max-width:600px){#hero #bg{font-size:clamp(31px,10.4vw,42px)}#hero .big .fs{font-size:clamp(15px,4.7vw,19px)}}
+#hero .big .fs{transform:translateY(-.52em)}
+#hero .big .fs{color:var(--ac)!important;-webkit-text-fill-color:var(--ac)!important}
+#hero .big .fs{font-weight:800}
+#hero .big .fs{font-weight:900}
+@media(max-width:600px){#hero #bg{font-size:clamp(30px,10vw,41px)}#hero .big .fs{font-size:clamp(16px,5.2vw,21px)}}
+@media(min-width:601px){#hero .big .fs{font-size:35px}}
+#bg span:nth-child(7)::after{display:none}
+#hero .bw{align-items:flex-end;padding:0!important}
+#hero .big .fs{align-self:flex-start;position:static;margin:4px 0 0!important;transform:none;font-weight:700;font-size:clamp(14px,4.2vw,17px);letter-spacing:.03em}
+@media(min-width:601px){#hero .big .fs{font-size:28px}}
 </style>
 </head>
 <body>
@@ -615,7 +634,7 @@ p.mdt::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:24p
  <div class="rad"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
  <div id="pfs"></div>
  <div class="hw">
-  <div class="big"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 12.5v-2M10.5 12.5v-4.5M13 12.5v-3"/></svg></span><span id="bg"></span></div>
+  <div class="big"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 12.5v-2M10.5 12.5v-4.5M13 12.5v-3"/></svg></span><span class="bw"><span id="bg"></span><span class="fs">For Sellers</span></span></div>
   <form id="fm"><div class="sbw"><div class="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" aria-label="Search a product" placeholder="" autocomplete="off"><button class="go2" type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div><div class="sg" id="sg"></div></form>
   <div class="md2" id="md2"><span class="pk" role="alert">Choose one to search</span><div class="mdp" role="group" aria-label="Search type"><button type="button" data-m="quick" aria-pressed="false"><i></i>Quick search</button><button type="button" data-m="deep" aria-pressed="false"><i></i>Deep search</button></div></div>
  </div>
@@ -965,7 +984,7 @@ function render(){
  $('#gr').innerHTML=`<div class="phd rv"><h2>${S.q}</h2><button class="cbt" id="cbt" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.8.7 2.7 2.3 3 4.2"/></svg>Customers<b id="cbn"></b></button></div><div class="row3"><div class="card rv"><div class="nt"><span>Profit per ${S.u||'one'}</span></div><div class="un">${CUR}${Number(S.pf).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="wk">For each item you sell</div></div><div class="card rv" style="transition-delay:.08s"><div class="nt"><span>Estimated sales per month</span></div><div class="un" id="un"></div><div class="tr" id="tr" role="slider" tabindex="0" aria-label="Estimated sales per month" aria-valuemin="0" aria-valuemax="${max}"><div class="fb" id="fb"></div><div class="hd" id="hd"></div></div><div class="wk">Based on ${DL(top5[0].s).toLowerCase()} for this product · drag to try other numbers</div></div><div class="card rv" style="transition-delay:.16s"><div class="nt"><span>Estimated profit per month</span></div><div class="profit" id="pf"></div><div class="wk" id="wk"></div></div></div>
  ${CHT(sl,q)}
  <div class="card rv"><div class="nt"><span>Where buyers are</span></div><p class="hint">${real?(RD.src==='g'?(RD.fb?'Deep search unavailable, showing a quick estimate from Google searches':'Based on Google searches'):'From Google Trends'):'Estimated demand'} · Tap a state to see its keywords.</p><div class="stl">${sl.map((r,i)=>`<div class="kw st ${i?'':'f'}${i===k0?' on':''}${vh(r.s)}" data-i="${i}" style="--c:${colr(r.s)}"><div><s>${r.n}</s>${CPH(r.n,r.s,q)}</div><em class="dm">${DL(r.s)}</em></div>`).join('')}</div></div>
- <div id="kwr"><div class="spw" id="spw" hidden><i class="cdsp"></i><span>Fetching keywords…</span></div><div class="card rv" id="kc"></div><div class="card rv" id="pc"></div></div>`;
+ <div id="kwr"><div class="spw" id="spw" hidden><i class="cdsp"></i><span>Fetching keywords…</span></div><div class="card rv" id="pc"></div><div class="card rv" id="kc"></div></div>`;
  let KWR=[],pcT=0;
  const pcShow=j=>{const kw=KWR[j];if(!kw)return;const t=++pcT;
   $('#pc').innerHTML=`<div class="nt"><span>Sell it on</span></div><p class="hint">For “${ex(kw)}”</p><div id="pcl">${rowsK(7)}</div>`;
@@ -973,7 +992,7 @@ function render(){
  const kc=(i,R)=>{const r=sl[i];let rows,sc=r.n,note;
   if(R&&R.l.length>=3){const n=R.l.length;sc=R.sc;rows=R.l.map((t,j)=>({n:t,s:cl(r.s+(.5-(n>1?j/(n-1):.5))*.62,.03,.97)}));note=TB.m==='quick'?'Real searches from Google':'Real searches from Google · demand level is estimated'}
   else{rows=rk(KW(r.n),r.s,[.1,.06]);note='Estimated keywords · couldn’t reach Google'}
-  $('#kc').innerHTML=`<div class="nt"><span>Words buyers type in ${sc}</span></div><p class="hint">${note}</p>${rowsH(rows)}`;
+  $('#kc').innerHTML=`<div class="nt"><span>Words buyers type in ${sc}</span></div><p class="hint">${note}</p>${rowsH(rows)}<p class="hint kth">Tap a word to update Sell it on above.</p>`;
   KWR=R&&R.l.length>=3?R.raw:rows.map(x=>x.n);
   $('#kc').querySelectorAll('.kw').forEach((e,j)=>{e.classList.add('st','ks');e.dataset.k=j;if(!j)e.classList.add('on')});
   pcShow(0)};
@@ -1007,6 +1026,8 @@ function render(){
  const QK=TB.m==='quick';$('#gr').classList.toggle('qk',QK);
  if(QK){$('#gr').querySelectorAll('.row3').forEach(e=>e.remove());const keep=$('#gr .stl').closest('.card');[...$('#gr').children].forEach(c=>{if(c!==keep&&c.id!=='kwr'&&!c.classList.contains('phd'))c.remove()});
   $('#gr').querySelectorAll('.stl .kw').forEach((e,j)=>{const d=e.firstElementChild,n=d.querySelector('s');d.replaceChildren(n);e.classList.remove('vh','tp')})}
+ {const L=$('#gr .stl'),rs=[...L.children];if(rs.length>5){const b=document.createElement('button');b.type='button';b.className='stm';const set=o=>{TB.all=o;rs.forEach((r,i)=>r.hidden=!o&&i>4&&!r.classList.contains('on'));b.textContent=o?'Show fewer':'Show all states';b.setAttribute('aria-expanded',o)};b.onclick=()=>{set(!TB.all);if(!TB.all)L.closest('.card').scrollIntoView({block:'nearest'})};L.after(b);set(!!TB.all);
+  const bs=$('#bsx');if(bs)bs.addEventListener('click',()=>set(true),true)}}
  cdSetup(sl);
  if(!QK){chDraw(1);if(window.ResizeObserver)new ResizeObserver(()=>chDraw()).observe($('#chp'))}
  kcLoad(k0,0);
@@ -1120,5 +1141,6 @@ function c(){v.classList.remove('on');v.setAttribute('aria-hidden','true')}
 document.getElementById('cdl').addEventListener('click',e=>{const t=e.target.closest('.cexg span');if(t)o([...t.parentNode.children].indexOf(t)+1)});
 v.onclick=c;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&v.classList.contains('on')){e.stopPropagation();c()}},true)})();
 </script>
+<script>(function(){function fit(){const p=document.querySelector('#bg span:nth-child(7)'),f=document.querySelector('.big .fs');if(!p||!f)return;const fs=parseFloat(getComputedStyle(p).fontSize);const g=document.getElementById('bg'),w=f.parentNode;f.style.marginLeft=(p.offsetLeft-g.offsetLeft+fs*.31)+'px';w.style.paddingRight='0px';w.style.paddingRight=Math.max(0,f.offsetLeft+f.offsetWidth-g.offsetLeft-g.offsetWidth)+'px'}addEventListener('load',fit);addEventListener('resize',fit);new MutationObserver(fit).observe(document.getElementById('bg'),{childList:true});fit()})();</script>
 </body>
 </html>
