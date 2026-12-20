@@ -1280,7 +1280,8 @@ function mount(){
  card.innerHTML=head(q)+Array.from({length:3},()=>'<div class="pdr">'+bar('64px',64,'border-radius:12px;flex:none')+'<div class="pdm">'+bar('70%',14)+bar('40%',12,'margin-top:10px')+'</div></div>').join('');
  anchor.after(card);
  const st=state(q);
- fill(st,wide.matches?6:5).then(()=>{if(card.isConnected&&S.q===q)draw(card,st,TB,q)})}
+ fill(st,1).then(()=>{if(card.isConnected&&S.q===q)draw(card,st,TB,q)})}
+boot();
 window.pdMount=mount;
 wide.addEventListener&&wide.addEventListener('change',()=>{if(live&&live.card.isConnected&&live.st.all.length)draw(live.card,live.st,live.TB,live.q)});
 })();
