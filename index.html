@@ -637,6 +637,7 @@ p.mdt::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:24p
 .pdnav button:disabled{opacity:.35;cursor:default}
 .pdnav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pdnav span{font-size:13px;font-weight:800;color:var(--mu)}
+#pdc .pdv small{display:block;margin-top:4px;padding:3px 8px;border-radius:99px;background:var(--gd);color:#fff;font-size:11px;font-weight:800;text-align:center}
 #pdhost{position:absolute;left:-9999px;top:0;width:640px;height:0;overflow:hidden}
 @media(min-width:900px){#pdc .pdl{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.pdl .pdr:nth-last-child(2):nth-child(odd){border-bottom:0}}
 </style>
@@ -1181,31 +1182,30 @@ function clean(t){const st=Object.values(STORE).join('|'),n=String(t)
  .replace(/\s+(available\s+)?@\s*best price.*$/i,'').trim();return n||t}
 function textPrice(t){const f=t.match(/(₦|\bNGN|\bN(?=\s?\d{1,3},\d{3}))\s?\d[\d,]*(\.\d+)?(\s?(million|m|k)\b)?/gi)||[];
  const v=f.map(x=>{const u=(x.match(/(million|m|k)$/i)||[''])[0].toLowerCase(),n=parseFloat(x.replace(/^\D+/,'').replace(/,/g,''));return n*(u==='k'?1e3:u?1e6:1)}).filter(n=>n>0);return v.length?v[0]:0}
-function items(results,thumbs){
+function items(results,thumbs,links){
  const first=x=>(Array.isArray(x)?x[0]:x)||{},seen=new Set(),by={};
- (results||[]).forEach(r=>{
-  const link=r.unescapedUrl||r.url;if(!link||seen.has(link))return;seen.add(link);
+ (results||[]).forEach((r,ix)=>{
+  const link=[links[ix],r.unescapedUrl,r.url,r.visibleUrl&&'https://'+r.visibleUrl].find(u=>u&&STORE[Object.keys(STORE).find(d=>{try{const h=new URL(u).hostname.toLowerCase();return h===d||h.endsWith('.'+d)}catch(e){return false}})]);
+  if(!link||seen.has(link))return;seen.add(link);
   const d=r.richSnippet||{},offer=first(d.offer),prod=first(d.product),meta=first(d.metatags);
   const amount=offer.price||prod.price||meta.productPriceAmount||meta.ogPriceAmount,cur=offer.pricecurrency||offer.priceCurrency||meta.productPriceCurrency||meta.ogPriceCurrency||'NGN';
   let n=Number(String(amount||'').replace(/[^\d.]/g,''));
   if(!(n>0&&cur==='NGN'))n=textPrice((r.titleNoFormatting||'')+' '+(r.contentNoFormatting||''));
   if(!(n>0))return;
-  const photos=[first(d.cseImage).src,meta.ogImage,first(d.cseThumbnail).src,r.thumbnailImage&&r.thumbnailImage.url,thumbs[link]].filter(Boolean),sn=store(link);
+  const photos=[first(d.cseImage).src,meta.ogImage,first(d.cseThumbnail).src,r.thumbnailImage&&r.thumbnailImage.url,thumbs[ix]].filter(Boolean),sn=store(link);
   (by[sn]=by[sn]||[]).push({store:sn,link,name:clean(r.titleNoFormatting||link),price:n,photos});
  });
- /* mix the platforms: one from each in turn */
- const lists=Object.values(by),out=[];
- for(let i=0;lists.some(l=>i<l.length);i++)lists.forEach(l=>{if(l[i])out.push(l[i])});
- return out}
+ /* cheapest first, so prices are easy to compare */
+ return Object.values(by).flat().sort((a,b)=>a.price-b.price)}
 
 /* Google search, one request at a time */
 let cur=null,queue=Promise.resolve(),booted=false;
 function boot(){if(booted)return;booted=true;
  window.__gcse={searchCallbacks:{web:{
   ready:(g,q,pr,res)=>{if(g==='padiprod'&&cur)cur.res=res||[];return false},
-  rendered:(g,q,pr,res,div)=>{if(g!=='padiprod'||!cur)return;const c=cur,th={};cur=null;
-   (div||document).querySelectorAll('.gsc-webResult.gsc-result').forEach(r=>{const a=r.querySelector('a.gs-title[data-ctorig],a.gs-title[href]'),i=r.querySelector('img.gs-image');if(a&&i)th[a.getAttribute('data-ctorig')||a.href]=i.getAttribute('src')});
-   c.done(items(c.res||res,th))}}}};
+  rendered:(g,q,pr,res,div)=>{if(g!=='padiprod'||!cur)return;const c=cur,th=[],lk=[];cur=null;
+   (div||document).querySelectorAll('.gsc-webResult.gsc-result').forEach((r,k)=>{const a=r.querySelector('a.gs-title[data-ctorig],a.gs-title[href]'),i=r.querySelector('img.gs-image');lk[k]=a&&(a.getAttribute('data-ctorig')||a.href);th[k]=i&&i.getAttribute('src')});
+   c.done(items(c.res||res,th,lk))}}}};
  const s=document.createElement('script');s.async=true;s.src='https://cse.google.com/cse.js?cx='+CX;document.head.appendChild(s)}
 function run(q){return new Promise(done=>{const t0=Date.now();
  const go=()=>{const g=window.google,eng=g&&g.search&&g.search.cse&&g.search.cse.element&&g.search.cse.element.getElement('padiprod');
@@ -1221,8 +1221,8 @@ function load(q){const k=q.toLowerCase();if(CACHE[k])return CACHE[k];
 /* the card */
 const wide=matchMedia('(min-width:900px)');let live=null;
 const chev=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
-function head(q,note){return '<div class="nt"><span>Prices on other platforms</span></div><p class="hint">For “'+esc(q)+'”'+(note?' · '+note:'')+'</p>'}
-function row(it){
+function head(q,note){return '<div class="nt"><span>Compare prices</span></div><p class="hint">'+(note||'Same thing on different shops')+' · “'+esc(q)+'”</p>'}
+function row(it,best){
  const a=E('a','pdr');a.href=it.link;a.target='_blank';a.rel='noopener';
  const ph=E('span','pdi',(it.name.charAt(0)||'?').toUpperCase());
  if(it.photos.length){const ps=it.photos.slice(),im=new Image();im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>ps.length?im.src=ps.shift():im.remove();im.src=ps.shift();ph.append(im)}
@@ -1230,17 +1230,16 @@ function row(it){
  lg.style.background=COL[it.store]||'var(--ac)';
  const ic=new Image();ic.alt='';ic.onload=()=>lg.append(ic);ic.src='https://www.google.com/s2/favicons?sz=64&domain='+(DOM[it.store]||it.store);
  pl.append(lg,E('span','',it.store));mid.append(E('div','pdn',it.name),pl);
- a.append(ph,mid,E('b','pdv',naira(it.price)));return a}
+ a.append(ph,mid,(()=>{const v=E('div','pdv',naira(it.price));if(best)v.append(E('small','','Cheapest'));return v})());return a}
 function draw(card,list,TB,q){
  live={card,list,TB,q};
- if(!list||!list.length){card.innerHTML=head(q)+'<p class="hint">'+(list?'No prices found for this product yet.':'Couldn’t load products. Check your internet and try again.')+'</p><button type="button" class="stm">Try again</button>';
+ if(!list||!list.length){card.innerHTML=head(q)+'<p class="hint">'+(list?'We could not find prices for this yet.':'Could not load. Check your internet and try again.')+'</p><button type="button" class="stm">Try again</button>';
   card.querySelector('.stm').onclick=()=>{delete CACHE[q.toLowerCase()];mount()};return}
- const per=wide.matches?6:5,pages=Math.ceil(list.length/per);
+ const per=wide.matches?6:5,pages=Math.max(1,Math.ceil(list.length/per));
  let pg=Math.min(Math.max(TB.pdp||0,0),pages-1);
  const paint=()=>{TB.pdp=pg;
-  card.innerHTML=head(q,'Jiji, Jumia and Konga');
-  const l=E('div','pdl');list.slice(pg*per,pg*per+per).forEach(it=>l.append(row(it)));card.append(l);
-  if(pages<2)return;
+  card.innerHTML=head(q,'Cheapest first. Tap one to open it');
+  const l=E('div','pdl');list.slice(pg*per,pg*per+per).forEach(it=>l.append(row(it,it===list[0])));card.append(l);
   const nav=E('div','pdnav'),pv=E('button'),nx=E('button'),ct=E('span','',(pg+1)+' / '+pages);
   pv.type=nx.type='button';pv.setAttribute('aria-label','Previous products');nx.setAttribute('aria-label','Next products');
   pv.innerHTML=chev('M15 5l-7 7 7 7');nx.innerHTML=chev('M9 5l7 7-7 7');pv.disabled=pg===0;nx.disabled=pg===pages-1;
