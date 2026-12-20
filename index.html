@@ -618,6 +618,27 @@ p.mdt::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:24p
 #hero .bw{align-items:flex-end;padding:0!important}
 #hero .big .fs{align-self:flex-start;position:static;margin:4px 0 0!important;transform:none;font-weight:700;font-size:clamp(14px,4.2vw,17px);letter-spacing:.03em}
 @media(min-width:601px){#hero .big .fs{font-size:28px}}
+
+/* Products and prices from other platforms (quick + deep search) */
+#gr #pdc{grid-column:1/-1}
+#pdc .pdl{margin-top:6px}
+.pdr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);color:inherit;text-decoration:none}
+.pdl .pdr:last-child{border-bottom:0}
+.pdi{position:relative;width:64px;height:64px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--mu);font-size:22px;font-weight:800}
+.pdi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.pdm{flex:1;min-width:0}
+.pdn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:14.5px;font-weight:700;line-height:1.3}
+.pdp{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;font-weight:800;color:var(--mu)}
+.pdp .mono{position:relative;overflow:hidden;width:18px;height:18px;border-radius:6px;font-size:11px}
+.pdp .mono img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.pdv{flex:none;max-width:42%;font-size:16px;font-weight:800;color:var(--gd);text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pdnav{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.pdnav button{width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer}
+.pdnav button:disabled{opacity:.35;cursor:default}
+.pdnav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pdnav span{font-size:13px;font-weight:800;color:var(--mu)}
+#pdhost{position:absolute;left:-9999px;top:0;width:640px;height:0;overflow:hidden}
+@media(min-width:900px){#pdc .pdl{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.pdl .pdr:nth-last-child(2):nth-child(odd){border-bottom:0}}
 </style>
 </head>
 <body>
@@ -1028,6 +1049,7 @@ function render(){
   $('#gr').querySelectorAll('.stl .kw').forEach((e,j)=>{const d=e.firstElementChild,n=d.querySelector('s');d.replaceChildren(n);e.classList.remove('vh','tp')})}
  {const L=$('#gr .stl'),rs=[...L.children];if(rs.length>5){const b=document.createElement('button');b.type='button';b.className='stm';const set=o=>{TB.all=o;rs.forEach((r,i)=>r.hidden=!o&&i>4&&!r.classList.contains('on'));b.textContent=o?'Show fewer':'Show all states';b.setAttribute('aria-expanded',o)};b.onclick=()=>{set(!TB.all);if(!TB.all)L.closest('.card').scrollIntoView({block:'nearest'})};L.after(b);set(!!TB.all);
   const bs=$('#bsx');if(bs)bs.addEventListener('click',()=>set(true),true)}}
+ pdMount();
  cdSetup(sl);
  if(!QK){chDraw(1);if(window.ResizeObserver)new ResizeObserver(()=>chDraw()).observe($('#chp'))}
  kcLoad(k0,0);
@@ -1142,5 +1164,99 @@ document.getElementById('cdl').addEventListener('click',e=>{const t=e.target.clo
 v.onclick=c;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&v.classList.contains('on')){e.stopPropagation();c()}},true)})();
 </script>
 <script>(function(){function fit(){const p=document.querySelector('#bg span:nth-child(7)'),f=document.querySelector('.big .fs');if(!p||!f)return;const fs=parseFloat(getComputedStyle(p).fontSize);const g=document.getElementById('bg'),w=f.parentNode;f.style.marginLeft=(p.offsetLeft-g.offsetLeft+fs*.31)+'px';w.style.paddingRight='0px';w.style.paddingRight=Math.max(0,f.offsetLeft+f.offsetWidth-g.offsetLeft-g.offsetWidth)+'px'}addEventListener('load',fit);addEventListener('resize',fit);new MutationObserver(fit).observe(document.getElementById('bg'),{childList:true});fit()})();</script>
+<div id="pdhost" class="gcse-searchresults-only" data-gname="padiprod" data-linkTarget="_blank" data-enableImageSearch="false" data-resultSetSize="20" aria-hidden="true"></div>
+<script>
+/* Products and prices from Jiji, Jumia and Konga (same Google search as the buyers side) */
+(function(){
+const CX='3627d737d8d3f483e';
+const STORE={'jiji.ng':'Jiji','jumia.com.ng':'Jumia','konga.com':'Konga'},COL={Jiji:'#00a859',Jumia:'#f68b1e',Konga:'#ed017f'},DOM={Jiji:'jiji.ng',Jumia:'jumia.com.ng',Konga:'konga.com'};
+const E=(t,c,x)=>{const n=document.createElement(t);n.className=c||'';if(x)n.textContent=x;return n};
+const naira=n=>'₦'+n.toLocaleString('en-NG');
+const store=link=>{try{const h=new URL(link).hostname.toLowerCase().replace(/^www\./,''),d=Object.keys(STORE).find(x=>h===x||h.endsWith('.'+x));return d?STORE[d]:h}catch(e){return ''}};
+function clean(t){const st=Object.values(STORE).join('|'),n=String(t)
+ .replace(new RegExp('\\s*[|▷•–—-]\\s*(Buy Online\\s*)?('+st+')(\\.com)?(\\.ng)?\\b.*$','i'),'')
+ .split(/\s*[|▷]\s*/)[0].replace(/^(buy|shop)\s+/i,'')
+ .replace(/\s+(online\s+)?(at (the )?)?(best )?prices?( online)? in nigeria.*$/i,'')
+ .replace(/\s+(for sale )?in nigeria.*$/i,'').replace(/\s*(\.\.\.|…)$/,'')
+ .replace(/\s+(available\s+)?@\s*best price.*$/i,'').trim();return n||t}
+function textPrice(t){const f=t.match(/(₦|\bNGN|\bN(?=\s?\d{1,3},\d{3}))\s?\d[\d,]*(\.\d+)?(\s?(million|m|k)\b)?/gi)||[];
+ const v=f.map(x=>{const u=(x.match(/(million|m|k)$/i)||[''])[0].toLowerCase(),n=parseFloat(x.replace(/^\D+/,'').replace(/,/g,''));return n*(u==='k'?1e3:u?1e6:1)}).filter(n=>n>0);return v.length?v[0]:0}
+function items(results,thumbs){
+ const first=x=>(Array.isArray(x)?x[0]:x)||{},seen=new Set(),by={};
+ (results||[]).forEach(r=>{
+  const link=r.unescapedUrl||r.url;if(!link||seen.has(link))return;seen.add(link);
+  const d=r.richSnippet||{},offer=first(d.offer),prod=first(d.product),meta=first(d.metatags);
+  const amount=offer.price||prod.price||meta.productPriceAmount||meta.ogPriceAmount,cur=offer.pricecurrency||offer.priceCurrency||meta.productPriceCurrency||meta.ogPriceCurrency||'NGN';
+  let n=Number(String(amount||'').replace(/[^\d.]/g,''));
+  if(!(n>0&&cur==='NGN'))n=textPrice((r.titleNoFormatting||'')+' '+(r.contentNoFormatting||''));
+  if(!(n>0))return;
+  const photos=[first(d.cseImage).src,meta.ogImage,first(d.cseThumbnail).src,r.thumbnailImage&&r.thumbnailImage.url,thumbs[link]].filter(Boolean),sn=store(link);
+  (by[sn]=by[sn]||[]).push({store:sn,link,name:clean(r.titleNoFormatting||link),price:n,photos});
+ });
+ /* mix the platforms: one from each in turn */
+ const lists=Object.values(by),out=[];
+ for(let i=0;lists.some(l=>i<l.length);i++)lists.forEach(l=>{if(l[i])out.push(l[i])});
+ return out}
+
+/* Google search, one request at a time */
+let cur=null,queue=Promise.resolve(),booted=false;
+function boot(){if(booted)return;booted=true;
+ window.__gcse={searchCallbacks:{web:{
+  ready:(g,q,pr,res)=>{if(g==='padiprod'&&cur)cur.res=res||[];return false},
+  rendered:(g,q,pr,res,div)=>{if(g!=='padiprod'||!cur)return;const c=cur,th={};cur=null;
+   (div||document).querySelectorAll('.gsc-webResult.gsc-result').forEach(r=>{const a=r.querySelector('a.gs-title[data-ctorig],a.gs-title[href]'),i=r.querySelector('img.gs-image');if(a&&i)th[a.getAttribute('data-ctorig')||a.href]=i.getAttribute('src')});
+   c.done(items(c.res||res,th))}}}};
+ const s=document.createElement('script');s.async=true;s.src='https://cse.google.com/cse.js?cx='+CX;document.head.appendChild(s)}
+function run(q){return new Promise(done=>{const t0=Date.now();
+ const go=()=>{const g=window.google,eng=g&&g.search&&g.search.cse&&g.search.cse.element&&g.search.cse.element.getElement('padiprod');
+  if(!eng){if(Date.now()-t0<10000)setTimeout(go,200);else done(null);return}
+  const tm=setTimeout(()=>{if(cur&&cur.q===q){cur=null;done(null)}},12000);
+  cur={q,res:null,done:v=>{clearTimeout(tm);done(v)}};eng.execute(q+' price')};
+ go()})}
+const CACHE={};
+function load(q){const k=q.toLowerCase();if(CACHE[k])return CACHE[k];
+ if(!/^https?:/.test(location.protocol))return Promise.resolve(null);
+ boot();const p=queue=queue.then(()=>run(q));p.then(r=>{if(!r||!r.length)delete CACHE[k]});return CACHE[k]=p}
+
+/* the card */
+const wide=matchMedia('(min-width:900px)');let live=null;
+const chev=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+function head(q,note){return '<div class="nt"><span>Prices on other platforms</span></div><p class="hint">For “'+esc(q)+'”'+(note?' · '+note:'')+'</p>'}
+function row(it){
+ const a=E('a','pdr');a.href=it.link;a.target='_blank';a.rel='noopener';
+ const ph=E('span','pdi',(it.name.charAt(0)||'?').toUpperCase());
+ if(it.photos.length){const ps=it.photos.slice(),im=new Image();im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>ps.length?im.src=ps.shift():im.remove();im.src=ps.shift();ph.append(im)}
+ const mid=E('div','pdm'),pl=E('span','pdp'),lg=E('span','mono',(it.store.charAt(0)||'?').toUpperCase());
+ lg.style.background=COL[it.store]||'var(--ac)';
+ const ic=new Image();ic.alt='';ic.onload=()=>lg.append(ic);ic.src='https://www.google.com/s2/favicons?sz=64&domain='+(DOM[it.store]||it.store);
+ pl.append(lg,E('span','',it.store));mid.append(E('div','pdn',it.name),pl);
+ a.append(ph,mid,E('b','pdv',naira(it.price)));return a}
+function draw(card,list,TB,q){
+ live={card,list,TB,q};
+ if(!list||!list.length){card.innerHTML=head(q)+'<p class="hint">'+(list?'No prices found for this product yet.':'Couldn’t load products. Check your internet and try again.')+'</p><button type="button" class="stm">Try again</button>';
+  card.querySelector('.stm').onclick=()=>{delete CACHE[q.toLowerCase()];mount()};return}
+ const per=wide.matches?6:5,pages=Math.ceil(list.length/per);
+ let pg=Math.min(Math.max(TB.pdp||0,0),pages-1);
+ const paint=()=>{TB.pdp=pg;
+  card.innerHTML=head(q,'Jiji, Jumia and Konga');
+  const l=E('div','pdl');list.slice(pg*per,pg*per+per).forEach(it=>l.append(row(it)));card.append(l);
+  if(pages<2)return;
+  const nav=E('div','pdnav'),pv=E('button'),nx=E('button'),ct=E('span','',(pg+1)+' / '+pages);
+  pv.type=nx.type='button';pv.setAttribute('aria-label','Previous products');nx.setAttribute('aria-label','Next products');
+  pv.innerHTML=chev('M15 5l-7 7 7 7');nx.innerHTML=chev('M9 5l7 7-7 7');pv.disabled=pg===0;nx.disabled=pg===pages-1;
+  pv.onclick=()=>{pg--;paint()};nx.onclick=()=>{pg++;paint()};nav.append(pv,ct,nx);card.append(nav)};
+ paint()}
+function mount(){
+ const gr=document.querySelector('#gr');if(!gr||!S.q)return;
+ const anchor=gr.querySelector('.chx')||gr.querySelector('.phd');if(!anchor)return;
+ const old=document.getElementById('pdc');if(old)old.remove();
+ const q=S.q,TB=T.find(t=>t.id===AID)||{},card=E('div','card');card.id='pdc';
+ card.innerHTML=head(q)+Array.from({length:3},()=>'<div class="pdr">'+bar('64px',64,'border-radius:12px;flex:none')+'<div class="pdm">'+bar('70%',14)+bar('40%',12,'margin-top:10px')+'</div></div>').join('');
+ anchor.after(card);
+ load(q).then(list=>{if(card.isConnected&&S.q===q)draw(card,list,TB,q)})}
+window.pdMount=mount;
+wide.addEventListener&&wide.addEventListener('change',()=>{if(live&&live.card.isConnected&&live.list&&live.list.length)draw(live.card,live.list,live.TB,live.q)});
+})();
+</script>
 </body>
 </html>
