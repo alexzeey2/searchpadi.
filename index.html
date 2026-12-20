@@ -1205,22 +1205,33 @@ function boot(){if(booted)return;booted=true;
   ready:(g,q,pr,res)=>{if(g==='padiprod'&&cur)cur.res=res||[];return false},
   rendered:(g,q,pr,res,div)=>{if(g!=='padiprod'||!cur)return;const c=cur,th=[],lk=[];cur=null;
    (div||document).querySelectorAll('.gsc-webResult.gsc-result').forEach((r,k)=>{const a=r.querySelector('a.gs-title[data-ctorig],a.gs-title[href]'),i=r.querySelector('img.gs-image');lk[k]=a&&(a.getAttribute('data-ctorig')||a.href);th[k]=i&&i.getAttribute('src')});
-   c.done(items(c.res||res,th,lk))}}}};
+   c.done({list:items(c.res||res,th,lk),raw:(c.res||res||[]).length})}}}};
  const s=document.createElement('script');s.async=true;s.src='https://cse.google.com/cse.js?cx='+CX;document.head.appendChild(s)}
-function run(q){return new Promise(done=>{const t0=Date.now();
+let lastQ='';
+function run(query,page){return new Promise(done=>{const t0=Date.now();
  const go=()=>{const g=window.google,eng=g&&g.search&&g.search.cse&&g.search.cse.element&&g.search.cse.element.getElement('padiprod');
   if(!eng){if(Date.now()-t0<10000)setTimeout(go,200);else done(null);return}
-  const tm=setTimeout(()=>{if(cur&&cur.q===q){cur=null;done(null)}},12000);
-  cur={q,res:null,done:v=>{clearTimeout(tm);done(v)}};eng.execute(q)};
+  const tm=setTimeout(()=>{if(cur&&cur.q===query){cur=null;done(null)}},12000);
+  cur={q:query,res:null,done:v=>{clearTimeout(tm);done(v)}};
+  if(page>1)eng.gotoPage(page);else{lastQ=query;eng.execute(query)}};
  go()})}
-const CACHE={};
-function load(q){const k=q.toLowerCase();if(CACHE[k])return CACHE[k];
- if(!/^https?:/.test(location.protocol))return Promise.resolve(null);
- boot();const p=queue=queue.then(async()=>{
-  const all=[],seen=new Set();let ok=false;
-  for(const d of Object.keys(STORE)){const r=await run(q+' price site:'+d);
-   if(r){ok=true;r.forEach(x=>{if(!seen.has(x.link)){seen.add(x.link);all.push(x)}})}}
-  return ok?all.sort((a,b)=>a.price-b.price):null});p.then(r=>{if(!r||!r.length)delete CACHE[k]});return CACHE[k]=p}
+const ST={};
+/* get the next Google page for this search (same as the buyers side, one search over all the sites) */
+function more(st){
+ if(st.end||st.busy)return Promise.resolve(0);
+ if(!/^https?:/.test(location.protocol)){st.end=true;st.failed=true;return Promise.resolve(0)}
+ st.busy=true;st.failed=false;boot();
+ return queue=queue.then(async()=>{
+  try{const query=st.q+' price',page=st.gp+1;
+   if(page>1&&lastQ!==query)await run(query,1);
+   const r=await run(query,page);
+   if(!r){st.failed=true;return 0}
+   st.gp=page;const seen=new Set(st.all.map(x=>x.link));
+   const add=r.list.filter(x=>!seen.has(x.link)&&seen.add(x.link)).sort((x,y)=>x.price-y.price);
+   st.all.push(...add);if(!r.raw||page>=10)st.end=true;return add.length}
+  finally{st.busy=false}})}
+async function fill(st,n){while(st.all.length<n&&!st.end){await more(st);if(st.failed)break}}
+function state(q){const k=q.toLowerCase();return ST[k]||(ST[k]={q,all:[],gp:0,end:false,busy:false,failed:false})}
 
 /* the card */
 const wide=matchMedia('(min-width:900px)');let live=null;
@@ -1235,19 +1246,29 @@ function row(it,best){
  const ic=new Image();ic.alt='';ic.onload=()=>lg.append(ic);ic.src='https://www.google.com/s2/favicons?sz=64&domain='+(DOM[it.store]||it.store);
  pl.append(lg,E('span','',it.store));mid.append(E('div','pdn',it.name),pl);
  a.append(ph,mid,(()=>{const v=E('div','pdv',naira(it.price));if(best)v.append(E('small','','Cheapest'));return v})());return a}
-function draw(card,list,TB,q){
- live={card,list,TB,q};
- if(!list||!list.length){card.innerHTML=head(q)+'<p class="hint">'+(list?'We could not find prices for this yet.':'Could not load. Check your internet and try again.')+'</p><button type="button" class="stm">Try again</button>';
-  card.querySelector('.stm').onclick=()=>{delete CACHE[q.toLowerCase()];mount()};return}
- const per=wide.matches?6:5,pages=Math.max(1,Math.ceil(list.length/per));
- let pg=Math.min(Math.max(TB.pdp||0,0),pages-1);
- const paint=()=>{TB.pdp=pg;
-  card.innerHTML=head(q,'Cheapest first. Tap one to open it');
-  const l=E('div','pdl');list.slice(pg*per,pg*per+per).forEach(it=>l.append(row(it,it===list[0])));card.append(l);
-  const nav=E('div','pdnav'),pv=E('button'),nx=E('button'),ct=E('span','',(pg+1)+' / '+pages);
+function draw(card,st,TB,q){
+ live={card,st,TB,q};const list=st.all;
+ if(!list.length){card.innerHTML=head(q)+'<p class="hint">'+(st.failed?'Could not load. Check your internet and try again.':'We could not find prices for this yet.')+'</p><button type="button" class="stm">Try again</button>';
+  card.querySelector('.stm').onclick=()=>{delete ST[q.toLowerCase()];mount()};return}
+ const per=wide.matches?6:5;
+ let pg=Math.max(TB.pdp||0,0);
+ const paint=()=>{const pages=Math.max(1,Math.ceil(list.length/per));pg=Math.min(pg,pages-1);TB.pdp=pg;
+  const low=Math.min(...list.map(x=>x.price)),best=list.find(x=>x.price===low);
+  card.innerHTML=head(q,'Tap one to open it');
+  const l=E('div','pdl');list.slice(pg*per,pg*per+per).forEach(it=>l.append(row(it,it===best)));card.append(l);
+  const nav=E('div','pdnav'),pv=E('button'),nx=E('button'),ct=E('span','','Page '+(pg+1));
   pv.type=nx.type='button';pv.setAttribute('aria-label','Previous products');nx.setAttribute('aria-label','Next products');
-  pv.innerHTML=chev('M15 5l-7 7 7 7');nx.innerHTML=chev('M9 5l7 7-7 7');pv.disabled=pg===0;nx.disabled=pg===pages-1;
-  pv.onclick=()=>{pg--;paint()};nx.onclick=()=>{pg++;paint()};nav.append(pv,ct,nx);card.append(nav)};
+  pv.innerHTML=chev('M15 5l-7 7 7 7');nx.innerHTML=chev('M9 5l7 7-7 7');
+  pv.disabled=pg===0;nx.disabled=pg>=pages-1&&st.end;
+  pv.onclick=()=>{pg--;paint()};
+  nx.onclick=async()=>{
+   if(pg<pages-1){pg++;paint();return}
+   nx.disabled=true;ct.textContent='Loading…';
+   await fill(st,(pg+1)*per+1);
+   if(!card.isConnected)return;
+   if(list.length>(pg+1)*per)pg++;
+   paint()};
+  nav.append(pv,ct,nx);card.append(nav)};
  paint()}
 function mount(){
  const gr=document.querySelector('#gr');if(!gr||!S.q)return;
@@ -1256,9 +1277,10 @@ function mount(){
  const q=S.q,TB=T.find(t=>t.id===AID)||{},card=E('div','card');card.id='pdc';
  card.innerHTML=head(q)+Array.from({length:3},()=>'<div class="pdr">'+bar('64px',64,'border-radius:12px;flex:none')+'<div class="pdm">'+bar('70%',14)+bar('40%',12,'margin-top:10px')+'</div></div>').join('');
  anchor.after(card);
- load(q).then(list=>{if(card.isConnected&&S.q===q)draw(card,list,TB,q)})}
+ const st=state(q);
+ fill(st,wide.matches?6:5).then(()=>{if(card.isConnected&&S.q===q)draw(card,st,TB,q)})}
 window.pdMount=mount;
-wide.addEventListener&&wide.addEventListener('change',()=>{if(live&&live.card.isConnected&&live.list&&live.list.length)draw(live.card,live.list,live.TB,live.q)});
+wide.addEventListener&&wide.addEventListener('change',()=>{if(live&&live.card.isConnected&&live.st.all.length)draw(live.card,live.st,live.TB,live.q)});
 })();
 </script>
 </body>
