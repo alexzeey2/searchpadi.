@@ -619,7 +619,7 @@ p.mdt::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:24p
 #hero .big .fs{align-self:flex-start;position:static;margin:4px 0 0!important;transform:none;font-weight:700;font-size:clamp(14px,4.2vw,17px);letter-spacing:.03em}
 @media(min-width:601px){#hero .big .fs{font-size:28px}}
 
-/* Products and prices from other platforms (quick + deep search) */
+/* Compare prices card (quick + deep search) */
 #gr #pdc{grid-column:1/-1}
 #pdc .pdl{margin-top:6px}
 .pdr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);color:inherit;text-decoration:none}
@@ -632,12 +632,12 @@ p.mdt::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:24p
 .pdp .mono{position:relative;overflow:hidden;width:18px;height:18px;border-radius:6px;font-size:11px}
 .pdp .mono img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .pdv{flex:none;max-width:42%;font-size:16px;font-weight:800;color:var(--gd);text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#pdc .pdv small{display:block;margin-top:4px;padding:3px 8px;border-radius:99px;background:var(--gd);color:#fff;font-size:11px;font-weight:800;text-align:center}
 .pdnav{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
 .pdnav button{width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer}
 .pdnav button:disabled{opacity:.35;cursor:default}
 .pdnav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pdnav span{font-size:13px;font-weight:800;color:var(--mu)}
-#pdc .pdv small{display:block;margin-top:4px;padding:3px 8px;border-radius:99px;background:var(--gd);color:#fff;font-size:11px;font-weight:800;text-align:center}
 #pdc .b{background:linear-gradient(90deg,var(--ln) 25%,color-mix(in srgb,var(--ln) 35%,var(--card)) 50%,var(--ln) 75%);background-size:200% 100%;animation:shim 1.3s linear infinite;border-radius:10px;max-width:100%}
 #pdhost{position:absolute;left:-9999px;top:0;width:640px}
 @media(min-width:900px){#pdc .pdl{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.pdl .pdr:nth-last-child(2):nth-child(odd){border-bottom:0}}
@@ -1212,9 +1212,10 @@ function readResults(){
   out.push({store:storeName(link)||new URL(link,location.href).hostname.replace(/^www\./,''),link,name:cleanName(title.textContent),price,photos})});
  return out}
 
-/* one search at a time, one Google page at a time */
+/* one search at a time. A card page needs 5 products, so more Google pages are read until there are enough. */
 const PD={};let cur=null,want=null,lastQ='';
-const pd=q=>PD[q.toLowerCase()]||(PD[q.toLowerCase()]={q,pages:{},total:1});
+const pd=q=>PD[q.toLowerCase()]||(PD[q.toLowerCase()]={q,pages:{},gp:0,end:false});
+const flat=st=>{let o=[];for(let i=1;i<=st.gp;i++)o=o.concat(st.pages[i]||[]);return o};
 const engine=()=>{const g=window.google;return g&&g.search&&g.search.cse&&g.search.cse.element&&g.search.cse.element.getElement('searcher')};
 function ask(st,page,tries){
  const eng=engine(),query=st.q+' price';
@@ -1225,12 +1226,16 @@ function ask(st,page,tries){
  cur.tm=setTimeout(fail,12000);
  if(first>1)eng.gotoPage(first);else{lastQ=query;eng.execute(query)}}
 function fail(){cur=null;const card=document.getElementById('pdc');if(!card||!want)return;
+ const st=pd(want.q);
+ if(st.gp>=1){st.end=true;show();return}   /* no more pages: show what we have */
  card.innerHTML=head(want.q)+'<p class="hint">Could not load. Check your internet and try again.</p><button type="button" class="stm">Try again</button>';
- card.querySelector('.stm').onclick=()=>{delete PD[want.q.toLowerCase()];show()}}
+ card.querySelector('.stm').onclick=()=>{delete PD[want.q.toLowerCase()];want.from=0;show()}}
 window.__gcse={searchCallbacks:{web:{ready:savePrices,rendered:(g,q)=>{
  if(!cur||q!==cur.query)return;const c=cur;clearTimeout(c.tm);cur=null;
- const st=pd(c.q);st.pages[c.page]=readResults();
- st.total=Math.max(st.total,c.page,document.querySelectorAll('#pdhost .gsc-cursor-page').length);
+ const st=pd(c.q),raw=document.querySelectorAll('#pdhost .gsc-webResult.gsc-result a.gs-title').length;
+ if(!raw){st.end=true;show();return}
+ st.pages[c.page]=readResults().sort((x,y)=>x.price-y.price);
+ st.gp=Math.max(st.gp,c.page);if(st.gp>=10)st.end=true;
  if(c.then){ask(st,c.then);return}
  show()}}}};
 {const s=document.createElement('script');s.async=true;s.src='https://cse.google.com/cse.js?cx=3627d737d8d3f483e';document.head.appendChild(s)}
@@ -1251,19 +1256,23 @@ function row(it,best){
  a.append(ph,mid,v);return a}
 function show(){
  const card=document.getElementById('pdc');if(!card||!want)return;
- const st=pd(want.q),list=st.pages[want.page];
- if(!list){card.innerHTML=head(want.q)+Array.from({length:3},()=>'<div class="pdr">'+bar('64px',64,'border-radius:12px;flex:none')+'<div class="pdm">'+bar('70%',14)+bar('40%',12,'margin-top:10px')+'</div></div>').join('');
-  if(!cur||cur.q!==want.q||(cur.then||cur.page)!==want.page){if(!/^https?:/.test(location.protocol)){fail();return}ask(st,want.page)}return}
- const sorted=[...list].sort((a,b)=>a.price-b.price);
+ const st=pd(want.q),list=flat(st),per=5;
+ const stop=st.end||st.gp>=want.from+4;
+ if(list.length<want.page*per&&!stop){
+  card.innerHTML=head(want.q)+Array.from({length:3},()=>'<div class="pdr">'+bar('64px',64,'border-radius:12px;flex:none')+'<div class="pdm">'+bar('70%',14)+bar('40%',12,'margin-top:10px')+'</div></div>').join('');
+  if(!/^https?:/.test(location.protocol)){fail();return}
+  if(!cur||cur.q!==want.q)ask(st,st.gp+1);return}
+ if(!list.length){card.innerHTML=head(want.q)+'<p class="hint">We could not find prices for this yet.</p>';return}
+ let pg=want.page;const maxp=Math.max(1,Math.ceil(list.length/per));if(pg>maxp){pg=want.page=maxp;want.TB.pdg=pg}
+ const low=Math.min(...list.map(x=>x.price)),best=list.find(x=>x.price===low);
  card.innerHTML=head(want.q,'Tap one to open it');
- if(!sorted.length)card.insertAdjacentHTML('beforeend','<p class="hint">No prices on this page. Tap the arrow for more.</p>');
- const l=E('div','pdl');sorted.forEach((it,i)=>l.append(row(it,i===0)));card.append(l);
- const nav=E('div','pdnav'),pv=E('button'),nx=E('button'),ct=E('span','','Page '+want.page);
+ const l=E('div','pdl');list.slice((pg-1)*per,pg*per).forEach(it=>l.append(row(it,it===best)));card.append(l);
+ const nav=E('div','pdnav'),pv=E('button'),nx=E('button'),ct=E('span','','Page '+pg);
  pv.type=nx.type='button';pv.setAttribute('aria-label','Previous products');nx.setAttribute('aria-label','Next products');
  pv.innerHTML=chev('M15 5l-7 7 7 7');nx.innerHTML=chev('M9 5l7 7-7 7');
- pv.disabled=want.page<=1;nx.disabled=want.page>=st.total;
- const go=n=>{want.page=n;want.TB.pdg=n;card.scrollIntoView({block:'nearest'});show()};
- pv.onclick=()=>go(want.page-1);nx.onclick=()=>go(want.page+1);
+ pv.disabled=pg<=1;nx.disabled=!(list.length>pg*per||!st.end);
+ const go=n=>{want.page=n;want.TB.pdg=n;want.from=st.gp;card.scrollIntoView({block:'nearest'});show()};
+ pv.onclick=()=>go(pg-1);nx.onclick=()=>go(pg+1);
  nav.append(pv,ct,nx);card.append(nav)}
 function mount(){
  const gr=document.querySelector('#gr');if(!gr||!S.q)return;
@@ -1271,7 +1280,7 @@ function mount(){
  const old=document.getElementById('pdc');if(old)old.remove();
  const TB=T.find(t=>t.id===AID)||{},card=E('div','card');card.id='pdc';
  anchor.after(card);
- want={q:S.q,page:TB.pdg||1,TB};show()}
+ want={q:S.q,page:TB.pdg||1,TB,from:pd(S.q).gp};show()}
 window.pdMount=mount;
 })();
 </script>
