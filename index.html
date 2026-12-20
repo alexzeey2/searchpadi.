@@ -638,6 +638,7 @@ p.mdt::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:24p
 .pdnav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .pdnav span{font-size:13px;font-weight:800;color:var(--mu)}
 #pdc .pdv small{display:block;margin-top:4px;padding:3px 8px;border-radius:99px;background:var(--gd);color:#fff;font-size:11px;font-weight:800;text-align:center}
+#pdc .b{background:linear-gradient(90deg,var(--ln) 25%,color-mix(in srgb,var(--ln) 35%,var(--card)) 50%,var(--ln) 75%);background-size:200% 100%;animation:shim 1.3s linear infinite;border-radius:10px;max-width:100%}
 #pdhost{position:absolute;left:-9999px;top:0;width:640px;height:0;overflow:hidden}
 @media(min-width:900px){#pdc .pdl{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.pdl .pdr:nth-last-child(2):nth-child(odd){border-bottom:0}}
 </style>
@@ -1218,10 +1219,11 @@ function run(query,page){return new Promise(done=>{const t0=Date.now();
 const ST={};
 /* get the next Google page for this search (same as the buyers side, one search over all the sites) */
 function more(st){
- if(st.end||st.busy)return Promise.resolve(0);
+ if(st.busy)return st.p;
+ if(st.end)return Promise.resolve(0);
  if(!/^https?:/.test(location.protocol)){st.end=true;st.failed=true;return Promise.resolve(0)}
  st.busy=true;st.failed=false;boot();
- return queue=queue.then(async()=>{
+ return st.p=queue=queue.then(async()=>{
   try{const query=st.q+' price',page=st.gp+1;
    if(page>1&&lastQ!==query)await run(query,1);
    const r=await run(query,page);
