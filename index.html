@@ -1211,12 +1211,16 @@ function run(q){return new Promise(done=>{const t0=Date.now();
  const go=()=>{const g=window.google,eng=g&&g.search&&g.search.cse&&g.search.cse.element&&g.search.cse.element.getElement('padiprod');
   if(!eng){if(Date.now()-t0<10000)setTimeout(go,200);else done(null);return}
   const tm=setTimeout(()=>{if(cur&&cur.q===q){cur=null;done(null)}},12000);
-  cur={q,res:null,done:v=>{clearTimeout(tm);done(v)}};eng.execute(q+' price')};
+  cur={q,res:null,done:v=>{clearTimeout(tm);done(v)}};eng.execute(q)};
  go()})}
 const CACHE={};
 function load(q){const k=q.toLowerCase();if(CACHE[k])return CACHE[k];
  if(!/^https?:/.test(location.protocol))return Promise.resolve(null);
- boot();const p=queue=queue.then(()=>run(q));p.then(r=>{if(!r||!r.length)delete CACHE[k]});return CACHE[k]=p}
+ boot();const p=queue=queue.then(async()=>{
+  const all=[],seen=new Set();let ok=false;
+  for(const d of Object.keys(STORE)){const r=await run(q+' price site:'+d);
+   if(r){ok=true;r.forEach(x=>{if(!seen.has(x.link)){seen.add(x.link);all.push(x)}})}}
+  return ok?all.sort((a,b)=>a.price-b.price):null});p.then(r=>{if(!r||!r.length)delete CACHE[k]});return CACHE[k]=p}
 
 /* the card */
 const wide=matchMedia('(min-width:900px)');let live=null;
