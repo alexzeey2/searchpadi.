@@ -639,7 +639,7 @@ p.mdt::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:24p
 .pdnav span{font-size:13px;font-weight:800;color:var(--mu)}
 #pdc .pdv small{display:block;margin-top:4px;padding:3px 8px;border-radius:99px;background:var(--gd);color:#fff;font-size:11px;font-weight:800;text-align:center}
 #pdc .b{background:linear-gradient(90deg,var(--ln) 25%,color-mix(in srgb,var(--ln) 35%,var(--card)) 50%,var(--ln) 75%);background-size:200% 100%;animation:shim 1.3s linear infinite;border-radius:10px;max-width:100%}
-#pdhost{position:absolute;left:-9999px;top:0;width:640px;height:0;overflow:hidden}
+#pdhost{position:absolute;left:-9999px;top:0;width:640px}
 @media(min-width:900px){#pdc .pdl{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.pdl .pdr:nth-last-child(2):nth-child(odd){border-bottom:0}}
 </style>
 </head>
@@ -1166,77 +1166,76 @@ document.getElementById('cdl').addEventListener('click',e=>{const t=e.target.clo
 v.onclick=c;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&v.classList.contains('on')){e.stopPropagation();c()}},true)})();
 </script>
 <script>(function(){function fit(){const p=document.querySelector('#bg span:nth-child(7)'),f=document.querySelector('.big .fs');if(!p||!f)return;const fs=parseFloat(getComputedStyle(p).fontSize);const g=document.getElementById('bg'),w=f.parentNode;f.style.marginLeft=(p.offsetLeft-g.offsetLeft+fs*.31)+'px';w.style.paddingRight='0px';w.style.paddingRight=Math.max(0,f.offsetLeft+f.offsetWidth-g.offsetLeft-g.offsetWidth)+'px'}addEventListener('load',fit);addEventListener('resize',fit);new MutationObserver(fit).observe(document.getElementById('bg'),{childList:true});fit()})();</script>
-<div id="pdhost" class="gcse-searchresults-only" data-gname="padiprod" data-linkTarget="_blank" data-enableImageSearch="false" data-resultSetSize="20" aria-hidden="true"></div>
+<div id="pdhost" class="gcse-searchresults-only" data-gname="searcher" data-linkTarget="_blank" data-enableImageSearch="false" data-resultSetSize="10" aria-hidden="true"></div>
 <script>
-/* Products and prices from Jiji, Jumia and Konga (same Google search as the buyers side) */
+/* Compare prices card. The search below is copied from the buyers file: same Google search, same way of reading prices and photos. */
 (function(){
-const CX='3627d737d8d3f483e';
-const STORE={'jiji.ng':'Jiji','jumia.com.ng':'Jumia','konga.com':'Konga'},COL={Jiji:'#00a859',Jumia:'#f68b1e',Konga:'#ed017f'},DOM={Jiji:'jiji.ng',Jumia:'jumia.com.ng',Konga:'konga.com'};
+const STORES={'jiji.ng':'Jiji','jumia.com.ng':'Jumia','konga.com':'Konga'},COL={Jiji:'#00a859',Jumia:'#f68b1e',Konga:'#ed017f'};
 const E=(t,c,x)=>{const n=document.createElement(t);n.className=c||'';if(x)n.textContent=x;return n};
 const naira=n=>'₦'+n.toLocaleString('en-NG');
-const store=link=>{try{const h=new URL(link).hostname.toLowerCase().replace(/^www\./,''),d=Object.keys(STORE).find(x=>h===x||h.endsWith('.'+x));return d?STORE[d]:h}catch(e){return ''}};
-function clean(t){const st=Object.values(STORE).join('|'),n=String(t)
- .replace(new RegExp('\\s*[|▷•–—-]\\s*(Buy Online\\s*)?('+st+')(\\.com)?(\\.ng)?\\b.*$','i'),'')
- .split(/\s*[|▷]\s*/)[0].replace(/^(buy|shop)\s+/i,'')
- .replace(/\s+(online\s+)?(at (the )?)?(best )?prices?( online)? in nigeria.*$/i,'')
- .replace(/\s+(for sale )?in nigeria.*$/i,'').replace(/\s*(\.\.\.|…)$/,'')
- .replace(/\s+(available\s+)?@\s*best price.*$/i,'').trim();return n||t}
-function textPrice(t){const f=t.match(/(₦|\bNGN|\bN(?=\s?\d{1,3},\d{3}))\s?\d[\d,]*(\.\d+)?(\s?(million|m|k)\b)?/gi)||[];
- const v=f.map(x=>{const u=(x.match(/(million|m|k)$/i)||[''])[0].toLowerCase(),n=parseFloat(x.replace(/^\D+/,'').replace(/,/g,''));return n*(u==='k'?1e3:u?1e6:1)}).filter(n=>n>0);return v.length?v[0]:0}
-function items(results,thumbs,links){
- const first=x=>(Array.isArray(x)?x[0]:x)||{},seen=new Set(),by={};
- (results||[]).forEach((r,ix)=>{
-  const link=[links[ix],r.unescapedUrl,r.url,r.visibleUrl&&'https://'+r.visibleUrl].find(u=>u&&STORE[Object.keys(STORE).find(d=>{try{const h=new URL(u).hostname.toLowerCase();return h===d||h.endsWith('.'+d)}catch(e){return false}})]);
-  if(!link||seen.has(link))return;seen.add(link);
-  const d=r.richSnippet||{},offer=first(d.offer),prod=first(d.product),meta=first(d.metatags);
-  const amount=offer.price||prod.price||meta.productPriceAmount||meta.ogPriceAmount,cur=offer.pricecurrency||offer.priceCurrency||meta.productPriceCurrency||meta.ogPriceCurrency||'NGN';
-  let n=Number(String(amount||'').replace(/[^\d.]/g,''));
-  if(!(n>0&&cur==='NGN'))n=textPrice((r.titleNoFormatting||'')+' '+(r.contentNoFormatting||''));
-  if(!(n>0))return;
-  const photos=[first(d.cseImage).src,meta.ogImage,first(d.cseThumbnail).src,r.thumbnailImage&&r.thumbnailImage.url,thumbs[ix]].filter(Boolean),sn=store(link);
-  (by[sn]=by[sn]||[]).push({store:sn,link,name:clean(r.titleNoFormatting||link),price:n,photos});
- });
- /* cheapest first, so prices are easy to compare */
- return Object.values(by).flat().sort((a,b)=>a.price-b.price)}
+function storeName(link){try{const host=new URL(link).hostname.toLowerCase(),d=Object.keys(STORES).find(x=>host===x||host.endsWith('.'+x));return d?STORES[d]:null}catch(e){return null}}
+function cleanName(title){const stores=Object.values(STORES).join('|');
+ const name=title.replace(new RegExp('\\s*[|▷•–—-]\\s*(Buy Online\\s*)?('+stores+')(\\.com)?(\\.ng)?\\b.*$','i'),'')
+  .split(/\s*[|▷]\s*/)[0].replace(/^(buy|shop)\s+/i,'')
+  .replace(/\s+(online\s+)?(at (the )?)?(best )?prices?( online)? in nigeria.*$/i,'')
+  .replace(/\s+(for sale )?in nigeria.*$/i,'').replace(/\s*(\.\.\.|…)$/,'')
+  .replace(/\s+(available\s+)?@\s*best price.*$/i,'').trim();return name||title}
+function textPrice(text){const found=text.match(/(₦|\bNGN|\bN(?=\s?\d{1,3},\d{3}))\s?\d[\d,]*(\.\d+)?(\s?(million|m|k)\b)?/gi)||[];
+ const values=found.map(f=>{const unit=(f.match(/(million|m|k)$/i)||[''])[0].toLowerCase(),n=parseFloat(f.replace(/^\D+/,'').replace(/,/g,''));return n*(unit==='k'?1e3:unit?1e6:1)}).filter(n=>n>0);
+ return values.length?values[0]:0}
 
-/* Google search, one request at a time */
-let cur=null,queue=Promise.resolve(),booted=false;
-function boot(){if(booted)return;booted=true;
- window.__gcse={searchCallbacks:{web:{
-  ready:(g,q,pr,res)=>{if(g==='padiprod'&&cur)cur.res=res||[];return false},
-  rendered:(g,q,pr,res,div)=>{if(g!=='padiprod'||!cur)return;const c=cur,th=[],lk=[];cur=null;
-   (div||document).querySelectorAll('.gsc-webResult.gsc-result').forEach((r,k)=>{const a=r.querySelector('a.gs-title[data-ctorig],a.gs-title[href]'),i=r.querySelector('img.gs-image');lk[k]=a&&(a.getAttribute('data-ctorig')||a.href);th[k]=i&&i.getAttribute('src')});
-   c.done({list:items(c.res||res,th,lk),raw:(c.res||res||[]).length})}}}};
- const s=document.createElement('script');s.async=true;s.src='https://cse.google.com/cse.js?cx='+CX;document.head.appendChild(s)}
-let lastQ='';
-function run(query,page){return new Promise(done=>{const t0=Date.now();
- const go=()=>{const g=window.google,eng=g&&g.search&&g.search.cse&&g.search.cse.element&&g.search.cse.element.getElement('padiprod');
-  if(!eng){if(Date.now()-t0<10000)setTimeout(go,200);else done(null);return}
-  const tm=setTimeout(()=>{if(cur&&cur.q===query){cur=null;done(null)}},12000);
-  cur={q:query,res:null,done:v=>{clearTimeout(tm);done(v)}};
-  if(page>1)eng.gotoPage(page);else{lastQ=query;eng.execute(query)}};
- go()})}
-const ST={};
-/* get the next Google page for this search (same as the buyers side, one search over all the sites) */
-function more(st){
- if(st.busy)return st.p;
- if(st.end)return Promise.resolve(0);
- if(!/^https?:/.test(location.protocol)){st.end=true;st.failed=true;return Promise.resolve(0)}
- st.busy=true;st.failed=false;boot();
- return st.p=queue=queue.then(async()=>{
-  try{const query=st.q+' price',page=st.gp+1;
-   if(page>1&&lastQ!==query)await run(query,1);
-   const r=await run(query,page);
-   if(!r){st.failed=true;return 0}
-   st.gp=page;const seen=new Set(st.all.map(x=>x.link));
-   const add=r.list.filter(x=>!seen.has(x.link)&&seen.add(x.link)).sort((x,y)=>x.price-y.price);
-   st.all.push(...add);if(!r.raw||page>=10)st.end=true;return add.length}
-  finally{st.busy=false}})}
-async function fill(st,n){while(st.all.length<n&&!st.end){await more(st);if(st.failed)break}}
-function state(q){const k=q.toLowerCase();return ST[k]||(ST[k]={q,all:[],gp:0,end:false,busy:false,failed:false})}
+/* prices and photos that the store pages hand to Google, saved by link (same as the buyers file) */
+const pagePrices={},pagePhotos={};
+function savePrices(gname,query,promos,results){
+ (results||[]).forEach(r=>{
+  const data=r.richSnippet||{},first=x=>(Array.isArray(x)?x[0]:x)||{};
+  const offer=first(data.offer),product=first(data.product),meta=first(data.metatags);
+  const photos=[first(data.cseImage).src,meta.ogImage,first(data.cseThumbnail).src].filter(Boolean);
+  [r.unescapedUrl,r.url].forEach(u=>{if(u)pagePhotos[u]=photos});
+  const amount=offer.price||product.price||meta.productPriceAmount||meta.ogPriceAmount;
+  const currency=offer.pricecurrency||offer.priceCurrency||meta.productPriceCurrency||meta.ogPriceCurrency||'NGN';
+  const number=Number(String(amount||'').replace(/[^\d.]/g,''));
+  if(number>0&&currency==='NGN')[r.unescapedUrl,r.url].forEach(u=>{if(u)pagePrices[u]=number})});
+ return false}
+
+/* read the products Google just put on the page (same as the buyers file's showCards) */
+function readResults(){
+ const out=[],seen=new Set();
+ document.querySelectorAll('#pdhost .gsc-webResult.gsc-result').forEach(result=>{
+  const title=result.querySelector('a.gs-title[data-ctorig], a.gs-title[href]');if(!title)return;
+  const link=title.getAttribute('data-ctorig')||title.href;if(seen.has(link))return;seen.add(link);
+  const snippet=result.querySelector('.gs-snippet');
+  const price=pagePrices[link]||textPrice(title.textContent+' '+(snippet?snippet.textContent:''));
+  if(!price)return;
+  const thumb=result.querySelector('img.gs-image');
+  const photos=[...(pagePhotos[link]||[]),thumb&&thumb.getAttribute('src')].filter(Boolean);
+  out.push({store:storeName(link)||new URL(link,location.href).hostname.replace(/^www\./,''),link,name:cleanName(title.textContent),price,photos})});
+ return out}
+
+/* one search at a time, one Google page at a time */
+const PD={};let cur=null,want=null,lastQ='';
+const pd=q=>PD[q.toLowerCase()]||(PD[q.toLowerCase()]={q,pages:{},total:1});
+const engine=()=>{const g=window.google;return g&&g.search&&g.search.cse&&g.search.cse.element&&g.search.cse.element.getElement('searcher')};
+function ask(st,page,tries){
+ const eng=engine(),query=st.q+' price';
+ if(!eng){if((tries||0)<50)setTimeout(()=>ask(st,page,(tries||0)+1),200);else fail();return}
+ clearTimeout(cur&&cur.tm);
+ const first=page>1&&lastQ!==query?1:page;   /* a different search ran in between: run this one again first */
+ cur={q:st.q,query,page:first,then:first===page?0:page};
+ cur.tm=setTimeout(fail,12000);
+ if(first>1)eng.gotoPage(first);else{lastQ=query;eng.execute(query)}}
+function fail(){cur=null;const card=document.getElementById('pdc');if(!card||!want)return;
+ card.innerHTML=head(want.q)+'<p class="hint">Could not load. Check your internet and try again.</p><button type="button" class="stm">Try again</button>';
+ card.querySelector('.stm').onclick=()=>{delete PD[want.q.toLowerCase()];show()}}
+window.__gcse={searchCallbacks:{web:{ready:savePrices,rendered:(g,q)=>{
+ if(!cur||q!==cur.query)return;const c=cur;clearTimeout(c.tm);cur=null;
+ const st=pd(c.q);st.pages[c.page]=readResults();
+ st.total=Math.max(st.total,c.page,document.querySelectorAll('#pdhost .gsc-cursor-page').length);
+ if(c.then){ask(st,c.then);return}
+ show()}}}};
+{const s=document.createElement('script');s.async=true;s.src='https://cse.google.com/cse.js?cx=3627d737d8d3f483e';document.head.appendChild(s)}
 
 /* the card */
-const wide=matchMedia('(min-width:900px)');let live=null;
 const chev=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
 function head(q,note){return '<div class="nt"><span>Compare prices</span></div><p class="hint">'+(note||'Same thing on different shops')+' · “'+esc(q)+'”</p>'}
 function row(it,best){
@@ -1245,45 +1244,35 @@ function row(it,best){
  if(it.photos.length){const ps=it.photos.slice(),im=new Image();im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>ps.length?im.src=ps.shift():im.remove();im.src=ps.shift();ph.append(im)}
  const mid=E('div','pdm'),pl=E('span','pdp'),lg=E('span','mono',(it.store.charAt(0)||'?').toUpperCase());
  lg.style.background=COL[it.store]||'var(--ac)';
- const ic=new Image();ic.alt='';ic.onload=()=>lg.append(ic);ic.src='https://www.google.com/s2/favicons?sz=64&domain='+(DOM[it.store]||it.store);
+ const dom=Object.keys(STORES).find(d=>STORES[d]===it.store)||it.store;
+ const ic=new Image();ic.alt='';ic.onload=()=>lg.append(ic);ic.src='https://www.google.com/s2/favicons?sz=64&domain='+dom;
  pl.append(lg,E('span','',it.store));mid.append(E('div','pdn',it.name),pl);
- a.append(ph,mid,(()=>{const v=E('div','pdv',naira(it.price));if(best)v.append(E('small','','Cheapest'));return v})());return a}
-function draw(card,st,TB,q){
- live={card,st,TB,q};const list=st.all;
- if(!list.length){card.innerHTML=head(q)+'<p class="hint">'+(st.failed?'Could not load. Check your internet and try again.':'We could not find prices for this yet.')+'</p><button type="button" class="stm">Try again</button>';
-  card.querySelector('.stm').onclick=()=>{delete ST[q.toLowerCase()];mount()};return}
- const per=wide.matches?6:5;
- let pg=Math.max(TB.pdp||0,0);
- const paint=()=>{const pages=Math.max(1,Math.ceil(list.length/per));pg=Math.min(pg,pages-1);TB.pdp=pg;
-  const low=Math.min(...list.map(x=>x.price)),best=list.find(x=>x.price===low);
-  card.innerHTML=head(q,'Tap one to open it');
-  const l=E('div','pdl');list.slice(pg*per,pg*per+per).forEach(it=>l.append(row(it,it===best)));card.append(l);
-  const nav=E('div','pdnav'),pv=E('button'),nx=E('button'),ct=E('span','','Page '+(pg+1));
-  pv.type=nx.type='button';pv.setAttribute('aria-label','Previous products');nx.setAttribute('aria-label','Next products');
-  pv.innerHTML=chev('M15 5l-7 7 7 7');nx.innerHTML=chev('M9 5l7 7-7 7');
-  pv.disabled=pg===0;nx.disabled=pg>=pages-1&&st.end;
-  pv.onclick=()=>{pg--;paint()};
-  nx.onclick=async()=>{
-   if(pg<pages-1){pg++;paint();return}
-   nx.disabled=true;ct.textContent='Loading…';
-   await fill(st,(pg+1)*per+1);
-   if(!card.isConnected)return;
-   if(list.length>(pg+1)*per)pg++;
-   paint()};
-  nav.append(pv,ct,nx);card.append(nav)};
- paint()}
+ const v=E('div','pdv',naira(it.price));if(best)v.append(E('small','','Cheapest'));
+ a.append(ph,mid,v);return a}
+function show(){
+ const card=document.getElementById('pdc');if(!card||!want)return;
+ const st=pd(want.q),list=st.pages[want.page];
+ if(!list){card.innerHTML=head(want.q)+Array.from({length:3},()=>'<div class="pdr">'+bar('64px',64,'border-radius:12px;flex:none')+'<div class="pdm">'+bar('70%',14)+bar('40%',12,'margin-top:10px')+'</div></div>').join('');
+  if(!cur||cur.q!==want.q||(cur.then||cur.page)!==want.page){if(!/^https?:/.test(location.protocol)){fail();return}ask(st,want.page)}return}
+ const sorted=[...list].sort((a,b)=>a.price-b.price);
+ card.innerHTML=head(want.q,'Tap one to open it');
+ if(!sorted.length)card.insertAdjacentHTML('beforeend','<p class="hint">No prices on this page. Tap the arrow for more.</p>');
+ const l=E('div','pdl');sorted.forEach((it,i)=>l.append(row(it,i===0)));card.append(l);
+ const nav=E('div','pdnav'),pv=E('button'),nx=E('button'),ct=E('span','','Page '+want.page);
+ pv.type=nx.type='button';pv.setAttribute('aria-label','Previous products');nx.setAttribute('aria-label','Next products');
+ pv.innerHTML=chev('M15 5l-7 7 7 7');nx.innerHTML=chev('M9 5l7 7-7 7');
+ pv.disabled=want.page<=1;nx.disabled=want.page>=st.total;
+ const go=n=>{want.page=n;want.TB.pdg=n;card.scrollIntoView({block:'nearest'});show()};
+ pv.onclick=()=>go(want.page-1);nx.onclick=()=>go(want.page+1);
+ nav.append(pv,ct,nx);card.append(nav)}
 function mount(){
  const gr=document.querySelector('#gr');if(!gr||!S.q)return;
  const anchor=gr.querySelector('.chx')||gr.querySelector('.phd');if(!anchor)return;
  const old=document.getElementById('pdc');if(old)old.remove();
- const q=S.q,TB=T.find(t=>t.id===AID)||{},card=E('div','card');card.id='pdc';
- card.innerHTML=head(q)+Array.from({length:3},()=>'<div class="pdr">'+bar('64px',64,'border-radius:12px;flex:none')+'<div class="pdm">'+bar('70%',14)+bar('40%',12,'margin-top:10px')+'</div></div>').join('');
+ const TB=T.find(t=>t.id===AID)||{},card=E('div','card');card.id='pdc';
  anchor.after(card);
- const st=state(q);
- fill(st,1).then(()=>{if(card.isConnected&&S.q===q)draw(card,st,TB,q)})}
-boot();
+ want={q:S.q,page:TB.pdg||1,TB};show()}
 window.pdMount=mount;
-wide.addEventListener&&wide.addEventListener('change',()=>{if(live&&live.card.isConnected&&live.st.all.length)draw(live.card,live.st,live.TB,live.q)});
 })();
 </script>
 </body>
